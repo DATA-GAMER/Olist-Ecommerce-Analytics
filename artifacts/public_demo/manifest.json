@@ -1,0 +1,153 @@
+{
+  "asset_version": "v1.0.1-rc1-public-demo",
+  "generated_at_local": "2026-11-30T17:08:02+08:00",
+  "generator": "scripts/build_public_demo_assets.py",
+  "seed": 20261130,
+  "data_nature": "SYNTHETIC_DEMO",
+  "notice": "合成公开演示数据，不是真实 Olist 历史经营结果。",
+  "real_customer_data": false,
+  "real_order_data": false,
+  "real_model_weights": false,
+  "supported_features": [
+    "BI 首页与经营总览（合成 KPI）",
+    "销售订单、州级汇总、支付结构、品类明细（合成 KPI）",
+    "数据治理与监控（冻结目录）",
+    "AI ModelOff 确定性问答与知识引用"
+  ],
+  "unsupported_features": [
+    "RFM、留存、复购、商家、物流、客户体验等真实冻结研究页",
+    "策略模拟、资源优化、实验样本量等依赖真实业务参数的页面",
+    "正式 MySQL、本地 LLM、完整研究资产与历史模型"
+  ],
+  "files": {
+    "olist_orders_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_orders_dataset.csv",
+      "rows": 1200,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+      ],
+      "sha256": "b7d57442f5be34d98a3efc00a8c95986493cdf4841ce578d6e68f40ff5c8ac4f",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_customers_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_customers_dataset.csv",
+      "rows": 400,
+      "columns": [
+        "customer_id",
+        "customer_unique_id",
+        "customer_state",
+        "customer_city"
+      ],
+      "sha256": "9b61e0cda36e6ac7c6e317bb2b159b2e7596837401f58577e6a3170650e3724c",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_order_items_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_order_items_dataset.csv",
+      "rows": 2400,
+      "columns": [
+        "order_id",
+        "order_item_id",
+        "product_id",
+        "seller_id",
+        "price",
+        "freight_value"
+      ],
+      "sha256": "fa75450620d515fa7d3c5f48df6c8b9284e1893e0ea97c84c58e40fc006e675b",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_order_payments_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_order_payments_dataset.csv",
+      "rows": 1200,
+      "columns": [
+        "order_id",
+        "payment_type",
+        "payment_installments",
+        "payment_value"
+      ],
+      "sha256": "01880e1d2c2e39e5b94774bc9ffe323789f3e768af44df8331b6ed48d0d5223f",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_order_reviews_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_order_reviews_dataset.csv",
+      "rows": 1063,
+      "columns": [
+        "order_id",
+        "review_score"
+      ],
+      "sha256": "2a224fd8c249f4c842a63566882364079e3b70c376cf75e7d0cde1316f9ce8f5",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_products_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_products_dataset.csv",
+      "rows": 120,
+      "columns": [
+        "product_id",
+        "product_category_name"
+      ],
+      "sha256": "82fa3c5817be6182eb7e2ac917d727d047ec35f6ce3f5564b742b7c152050470",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_sellers_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_sellers_dataset.csv",
+      "rows": 45,
+      "columns": [
+        "seller_id",
+        "seller_zip_code_prefix",
+        "seller_city",
+        "seller_state"
+      ],
+      "sha256": "dc003f0962cc436ca6f980493d83b19f1079a5908a4771afe1b1b35803cf39fc",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "product_category_name_translation.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/product_category_name_translation.csv",
+      "rows": 10,
+      "columns": [
+        "product_category_name",
+        "product_category_name_english"
+      ],
+      "sha256": "ea6046e7f8052ed6e902391f2ae4518c8f41b653c79d6def8f907b0325ca5811",
+      "data_nature": "SYNTHETIC_DEMO",
+      "source": "fixed-seed synthetic generator",
+      "real_olist_history": false
+    },
+    "olist_geolocation_dataset.csv": {
+      "relative_path": "artifacts/public_demo/data/raw/olist_geolocation_dataset.csv",
+      "rows": 0,
+      "columns": [
+        "geolocation_zip_code_prefix",
+        "geolocation_lat",
+        "geolocation_lng",
+        "geolocation_city",
+        "geolocation_state"
+      ],
+      "sha256": "840077ddd7af6a2f75cb257c6595d77118096f5337bb1e3869ed863de5114744",
+      "data_nature": "SYNTHETIC_DEMO_HEADER_ONLY",
+      "source": "fixed schema, no rows",
+      "real_olist_history": false
+    }
+  },
+  "integrity": {
+    "all_files_have_sha256": true,
+    "file_count": 9
+  }
+}

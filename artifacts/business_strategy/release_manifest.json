@@ -1,0 +1,638 @@
+{
+  "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+  "checks": [
+    {
+      "check": "MySQL version",
+      "status": "PASS"
+    },
+    {
+      "check": "Authenticated MySQL account",
+      "status": "PASS"
+    },
+    {
+      "check": "Selected database",
+      "status": "PASS"
+    },
+    {
+      "check": "MySQL strict session mode",
+      "status": "PASS"
+    },
+    {
+      "check": "Database and client character sets",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 12 publication lock",
+      "status": "PASS"
+    },
+    {
+      "check": "Research completion status",
+      "status": "PASS"
+    },
+    {
+      "check": "Research manifest signed content",
+      "status": "PASS"
+    },
+    {
+      "check": "Research source code",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen Phase 12 results",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream files",
+      "status": "PASS"
+    },
+    {
+      "check": "51 actual upstream tables before loading",
+      "status": "PASS"
+    },
+    {
+      "check": "Operation names are unused",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 frozen data imported",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_candidate_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assumption_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_scenario_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_allocation_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_sensitivity_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_priority_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_design_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_assignment_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_simulation_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "_s12_load_governance_20261126_175840_381468 complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "candidate strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "scenario strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "allocation strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "priority strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "Assignment experiment design coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "Experiment assignment unit uniqueness",
+      "status": "PASS"
+    },
+    {
+      "check": "Candidate checksums available",
+      "status": "PASS"
+    },
+    {
+      "check": "51 actual upstream tables immediately before rename",
+      "status": "PASS"
+    },
+    {
+      "check": "Research completion status",
+      "status": "PASS"
+    },
+    {
+      "check": "Research manifest signed content",
+      "status": "PASS"
+    },
+    {
+      "check": "Research source code",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen Phase 12 results",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream files",
+      "status": "PASS"
+    },
+    {
+      "check": "Official tables equal staged checksums",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance actual published row count",
+      "status": "PASS"
+    },
+    {
+      "check": "51 actual upstream tables after release",
+      "status": "PASS"
+    },
+    {
+      "check": "Research completion status",
+      "status": "PASS"
+    },
+    {
+      "check": "Research manifest signed content",
+      "status": "PASS"
+    },
+    {
+      "check": "Research source code",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen Phase 12 results",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream files",
+      "status": "PASS"
+    }
+  ],
+  "checksums": {
+    "ecommerce_analysis.fact_experiment_assignment": 1956225917,
+    "ecommerce_analysis.fact_experiment_design": 3065265462,
+    "ecommerce_analysis.fact_experiment_simulation": 2423680365,
+    "ecommerce_analysis.fact_strategy_assumption": 1432516486,
+    "ecommerce_analysis.fact_strategy_candidate": 2208023442,
+    "ecommerce_analysis.fact_strategy_governance": 3614362296,
+    "ecommerce_analysis.fact_strategy_priority": 1168529819,
+    "ecommerce_analysis.fact_strategy_resource_allocation": 1601622509,
+    "ecommerce_analysis.fact_strategy_scenario_result": 2113699201,
+    "ecommerce_analysis.fact_strategy_sensitivity": 2597380964
+  },
+  "connection": {
+    "account": "olist_publisher@localhost",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_unicode_ci",
+    "database": "ecommerce_analysis",
+    "max_allowed_packet": 67108864,
+    "sql_mode": [
+      "ERROR_FOR_DIVISION_BY_ZERO",
+      "NO_ENGINE_SUBSTITUTION",
+      "NO_ZERO_DATE",
+      "NO_ZERO_IN_DATE",
+      "ONLY_FULL_GROUP_BY",
+      "STRICT_TRANS_TABLES"
+    ],
+    "version": "8.0.36"
+  },
+  "decision_version": "s12_bc2deec68b1ee1f9f4",
+  "forward": [
+    [
+      "_s12_load_candidate_20261126_175840_381468",
+      "fact_strategy_candidate"
+    ],
+    [
+      "_s12_load_assumption_20261126_175840_381468",
+      "fact_strategy_assumption"
+    ],
+    [
+      "_s12_load_scenario_20261126_175840_381468",
+      "fact_strategy_scenario_result"
+    ],
+    [
+      "_s12_load_allocation_20261126_175840_381468",
+      "fact_strategy_resource_allocation"
+    ],
+    [
+      "_s12_load_sensitivity_20261126_175840_381468",
+      "fact_strategy_sensitivity"
+    ],
+    [
+      "_s12_load_priority_20261126_175840_381468",
+      "fact_strategy_priority"
+    ],
+    [
+      "_s12_load_design_20261126_175840_381468",
+      "fact_experiment_design"
+    ],
+    [
+      "_s12_load_assignment_20261126_175840_381468",
+      "fact_experiment_assignment"
+    ],
+    [
+      "_s12_load_simulation_20261126_175840_381468",
+      "fact_experiment_simulation"
+    ],
+    [
+      "_s12_load_governance_20261126_175840_381468",
+      "fact_strategy_governance"
+    ]
+  ],
+  "manifest_sha256": "c384b49a8373302dd211215c1f88df3cd17b02086517f22688b308bfb16c2334",
+  "operation_id": "20261126_175840_381468",
+  "release_version": "s12pub_c384b49a8373302dd2",
+  "rollback": [
+    [
+      "fact_strategy_candidate",
+      "_s12_load_candidate_20261126_175840_381468"
+    ],
+    [
+      "fact_strategy_assumption",
+      "_s12_load_assumption_20261126_175840_381468"
+    ],
+    [
+      "fact_strategy_scenario_result",
+      "_s12_load_scenario_20261126_175840_381468"
+    ],
+    [
+      "fact_strategy_resource_allocation",
+      "_s12_load_allocation_20261126_175840_381468"
+    ],
+    [
+      "fact_strategy_sensitivity",
+      "_s12_load_sensitivity_20261126_175840_381468"
+    ],
+    [
+      "fact_strategy_priority",
+      "_s12_load_priority_20261126_175840_381468"
+    ],
+    [
+      "fact_experiment_design",
+      "_s12_load_design_20261126_175840_381468"
+    ],
+    [
+      "fact_experiment_assignment",
+      "_s12_load_assignment_20261126_175840_381468"
+    ],
+    [
+      "fact_experiment_simulation",
+      "_s12_load_simulation_20261126_175840_381468"
+    ],
+    [
+      "fact_strategy_governance",
+      "_s12_load_governance_20261126_175840_381468"
+    ]
+  ],
+  "rows": {
+    "fact_experiment_assignment": 93472,
+    "fact_experiment_design": 2160,
+    "fact_experiment_simulation": 18,
+    "fact_strategy_assumption": 78,
+    "fact_strategy_candidate": 239792,
+    "fact_strategy_governance": 32,
+    "fact_strategy_priority": 60689,
+    "fact_strategy_resource_allocation": 782,
+    "fact_strategy_scenario_result": 8460,
+    "fact_strategy_sensitivity": 132
+  },
+  "upstream_database_checksums": {
+    "ecommerce_analysis.category_translation": 3488287972,
+    "ecommerce_analysis.customers": 2317355235,
+    "ecommerce_analysis.dim_categories": 263107098,
+    "ecommerce_analysis.dim_products": 666273511,
+    "ecommerce_analysis.dim_sellers": 2303188194,
+    "ecommerce_analysis.fact_category_competition": 2770877738,
+    "ecommerce_analysis.fact_customer_behavior": 2175647961,
+    "ecommerce_analysis.fact_customer_experience_action": 4043559718,
+    "ecommerce_analysis.fact_customer_marketing_action": 2217918699,
+    "ecommerce_analysis.fact_customer_purchase_days": 742717175,
+    "ecommerce_analysis.fact_customer_purchase_events": 3328349089,
+    "ecommerce_analysis.fact_customer_recommendation_candidate": 694130800,
+    "ecommerce_analysis.fact_customer_repurchase_budget": 97351808,
+    "ecommerce_analysis.fact_customer_repurchase_label": 1032646881,
+    "ecommerce_analysis.fact_customer_repurchase_model_metrics": 951060063,
+    "ecommerce_analysis.fact_customer_repurchase_prediction": 1065907279,
+    "ecommerce_analysis.fact_customer_repurchase_segmentation": 1641177411,
+    "ecommerce_analysis.fact_customer_repurchase_snapshot": 1325001383,
+    "ecommerce_analysis.fact_customer_review_analysis": 3231597716,
+    "ecommerce_analysis.fact_customer_review_dimension": 4235659213,
+    "ecommerce_analysis.fact_customer_review_monthly": 2360269294,
+    "ecommerce_analysis.fact_logistics_action": 4175590788,
+    "ecommerce_analysis.fact_logistics_bottleneck": 1041438804,
+    "ecommerce_analysis.fact_logistics_category": 3174152232,
+    "ecommerce_analysis.fact_logistics_monthly": 84084110,
+    "ecommerce_analysis.fact_logistics_route": 334983052,
+    "ecommerce_analysis.fact_ml_dataset_split": 3145792053,
+    "ecommerce_analysis.fact_ml_feature_importance": 2085630959,
+    "ecommerce_analysis.fact_ml_model_metrics": 3807412694,
+    "ecommerce_analysis.fact_ml_order_features": 2144420403,
+    "ecommerce_analysis.fact_ml_order_predictions": 1901154199,
+    "ecommerce_analysis.fact_ml_order_targets": 1913650619,
+    "ecommerce_analysis.fact_ml_risk_action": 1070648632,
+    "ecommerce_analysis.fact_order_fulfillment": 2496463172,
+    "ecommerce_analysis.fact_order_items": 3052285968,
+    "ecommerce_analysis.fact_orders": 2820639731,
+    "ecommerce_analysis.fact_review_complaint_bridge": 1927269588,
+    "ecommerce_analysis.fact_review_text_analysis": 657298384,
+    "ecommerce_analysis.fact_review_topic": 3259046777,
+    "ecommerce_analysis.fact_seller_category": 516017497,
+    "ecommerce_analysis.fact_seller_cohort": 2664548221,
+    "ecommerce_analysis.fact_seller_monthly": 865347464,
+    "ecommerce_analysis.fact_seller_operation": 3044621294,
+    "ecommerce_analysis.fact_seller_segmentation": 2679132424,
+    "ecommerce_analysis.geolocation": 1229700248,
+    "ecommerce_analysis.order_items": 2058807150,
+    "ecommerce_analysis.order_payments": 3210403026,
+    "ecommerce_analysis.order_reviews": 1864777725,
+    "ecommerce_analysis.orders": 1127600582,
+    "ecommerce_analysis.products": 1097365786,
+    "ecommerce_analysis.sellers": 1931859084
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "api_operations": 50,
+  "application_version": "s13_1.0.1",
+  "files": {
+    ".streamlit/config.toml": "f90380fd10597983d905a0da978c0a8dbb4053f1cdd6b7639e8f273c50760601",
+    "README.md": "a26b355942de3a3101a9596cb574c90e4804fbbd5eecab7ac4caac0fbc5e2107",
+    "app/analytics_pages.py": "0217cba41778979699c1ac1cd8dc72992c4b6d7e26b79c8f280cb80c98ac69d8",
+    "app/bi_ui.py": "5a983106d6cced7f06e731f8f96bac7b9c338aa9a1bacbd72eaa730b36c34295",
+    "app/decision_pages.py": "a8d2e3d506d8c0756576f3788f14befe7df604846be60827b431109dbfc38715",
+    "app/streamlit_app.py": "160e05caa2321089e460abfd00631ed1d7bfefab62ba17ea2b45542a18a9dfd1",
+    "artifacts/bi_platform/evidence_catalog.json": "f174221869e45db7dc55d258495b2210ce4f19b27d3238f26e7972cd0ebf5bf2",
+    "artifacts/bi_platform/metric_catalog.json": "4b95bc549018022786284f3e9e019e43a31beef116e09e30d5a92bcaf3ec2333",
+    "artifacts/bi_platform/natural_language_reference_candidates.json": "d2d22880219a7402bd34c8f9d4bdc4646b90d6e3bd9df912ed109e736ea680af",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/browser_frozen_original.json": "7478dbda47e3c9b427677b4700691a43cef17f4f28825152676484e58454fd3c",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/manifest.json": "f019687cab739fc96738f706c7408d18b697b482754a56093c389c3334194764",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/source/app/analytics_pages.py": "b0a04dbde2453801147595e36fba61464f1dd2477e4328f866434a7bcf04579e",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/source/app/bi_ui.py": "f4f17549f5b274221903b43ba87efb306da2f25ab8952b2060581b7731e2bddb",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/source/app/decision_pages.py": "a8d2e3d506d8c0756576f3788f14befe7df604846be60827b431109dbfc38715",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/source/app/streamlit_app.py": "adf9392d2b83ce30ef2adebf9128a045805cae35ec83826212e2fe74c9aa14bf",
+    "artifacts/bi_platform/release_archive/s13_1.0.0/tool_registry.json": "9160c398d32ef498db084ebef0b7402736bb97872ea1091868f1ab92890a5b23",
+    "artifacts/bi_platform/schema_catalog.json": "1b76925ee8d885d471b541cf008eb9eb50e1996eebb544b4b1548bf09b9f8bce",
+    "artifacts/bi_platform/tool_registry.json": "4f60be6504d114ae7a97f3aa7538550b27385f0300d20019fe8324d6f9f4ce4c",
+    "artifacts/bi_platform/upstream_fingerprints.json": "2372002188180416fdcc906c0951076e28069f87cf9c139b7b42b7f932f08018",
+    "backend/bi_data.py": "320cf152708a05750bc47c289199b91bcebd0fd128fd851be58f0202267d84e4",
+    "backend/bi_decisions.py": "9d14bddd6273a0ef0a07fc9682cb405d96e71f8d2f3fa630c04876ba4f097ad7",
+    "backend/bi_repository.py": "95d154794cea450078111f987b6f8543d8aa2d098e6ebe4e5d38bd9f8c112282",
+    "backend/governance.py": "b820920c4563bdc77bb5f7847e17b314a1427163b822a9b6db778d35362e18e9",
+    "backend/main.py": "63b289efacf7e9355129e658b3f4dc39d0a65a7c7a86b5ac38d19408b7133341",
+    "docs/bi_platform_api.md": "aa7fedeb24cbacc76868f1a84a6ce88716f84e16485b172035418ef16ad9dc17",
+    "docs/bi_platform_user_guide.md": "b6d508f63c351ab1e22ee2f9a954e14b7a3c2fc8d725a914ef72f84f0c70ff23",
+    "docs/data_dictionary.md": "3d30ccd0164f38127112221fd80423d1ef45b1d08fa7bf2dcfc0d12d9accfb8e",
+    "reports/13_bi_platform_benchmark.csv": "a8e3bc5e924887f6c15d1543fc84b89af5c308ff7a606898132c01bee81e31fa",
+    "reports/13_bi_platform_benchmark_mysql.csv": "8f174bd8fce4592b8fe766982a66ebeca5bed484a382be4a5b28da945677ec11",
+    "reports/13_bi_platform_browser.json": "b2c2b070c1d48616c71f5cbc59293ea72a4058a19b4e22eefb54cd64f670bd9a",
+    "reports/13_bi_platform_development.md": "88704bf6dd23eabfccd5c30a013405fe18474883306f24208344c3c7326ea857",
+    "reports/13_bi_platform_execution.log": "10d04fabaeb67aea03175220aafc3943ed7b78bfc6694fa034a2312f744f8b2f",
+    "reports/13_bi_platform_final_acceptance.csv": "fbaa57fed3154ad60bdad67d2ad70fb3fb7940a552715175bd95095a9e25bd02",
+    "reports/13_bi_platform_isolated_mysql.json": "0bd99921b89bb872a85006628cfd334d8a85141b48aff676a94e0098e7f17afc",
+    "reports/13_bi_platform_performance_comparison.csv": "498ed093e8548da13ca805651b5c1dddacc162075360aacc6f019bd6812ef19e",
+    "reports/13_bi_platform_performance_optimization.md": "6673700ba83fd413025e77242ca040f9d7bd89453588155d575bae106782f712",
+    "reports/13_bi_platform_pytest.xml": "43158ecff77ad2eaa8c35006794f0d7816c47bc165e3182ee96c1da6c0edcebe",
+    "reports/13_bi_platform_report.md": "2b1c5b2a7175697bc461961e496bf46eddddb7cfe1f494019325110fee803934",
+    "reports/13_bi_platform_runtime.json": "3d4968e9c742fe73a691810227c30afc8bc9714c3e588c1551c97ee4cc7dd884",
+    "reports/13_bi_platform_runtime_mysql.json": "0204c43ab5cd82be0da05cd92ad5bd756e107faebb7b5ca39359d1ac4a6ef1a4",
+    "reports/13_bi_platform_verification.csv": "a049729c3f18160988f1b1169bbf0bd791440bf3e57ff4052560a8c2370319d6",
+    "reports/13_bi_platform_verification_mysql.csv": "6b63094d217d063ac1843e075d79936443d68450ed7b327f0eeb6a4dbd61f899",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_api/api_benchmark.csv": "2b4770018be123d33f46eb9cb92864c0ae20ded0562c02f477bfa04bc9ae824e",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_api/api_samples.csv": "3e67bf90306f89811365a31dd73867f3226d478785a21253471472556511d084",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_api/runtime.json": "863e877600d1f3fa267e5f7da610d356e214eeaf8b8df5ef99ab50f06456b5ba",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_api/verification.csv": "236af3d7c3a9ce3f09f1fc3ea02c8f30351807cc58c0cc340ed5603f548ddfe8",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/browser.json": "20eb995a15d5692006b15f550c260436840b7d72d9c615d1cc086c72b74d1dc8",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/experience_1366x768.png": "90ec33c3a39b3d0397bdfa60486e44e2dde88ba99fa5f47bc81f1eaf87545f53",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/experience_1920x1080.png": "0a3a19343aac4d02c85ef27608c95108f499d610396dd7d8c6840515e25bb268",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/experiment_1366x768.png": "579fe190a436bea1dd8da1d28c0bc5f47019055d20a34049e3c20e2de08dc4e1",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/experiment_1920x1080.png": "b8a37b4db54e190be1f12990b01ae1263ad2839d54303685a4143fd53c2216cd",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/governance_1366x768.png": "00f69ebfd57dd7c49c1b175d4c598fdb1b7f038b37e9de38bdec248d8698e3a5",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/governance_1920x1080.png": "7850ccdd0fb3dfb36cdd5585be8f3604f47864f18feb42fa259b1bb47ccb0a5b",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/logistics_1366x768.png": "336f5bcda292de36a1040195023c90f15f4d95a1b11b78533b776b539fc9ef0b",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/logistics_1920x1080.png": "5a06bbc4c44de650679cd94a62ad4c6676a6372915829ce6e8ff7bfb8e79efbd",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/optimization_1366x768.png": "109eef16b3f2fb44493186392ad9d48018b20b8e72ad6a6c23cb1ebbd1f669f1",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/optimization_1920x1080.png": "9411b47673af22676b42205c992a18561f1281950edee2ed50c20e2c8235b3b5",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/overview_1366x768.png": "40d91359d282aa25a73ff74e021100c1a7b5230624e8ce841950a62718c2b7c0",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/overview_1920x1080.png": "11f543c2b893a074fe3674139905e84828f68a5d41140558cbe8f51d9d74fef5",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/repurchase-ml_1366x768.png": "c93f3084a1bbe873d3ebfe8daf6908e9d06e311e3cedb794e53f7c107e7be0bb",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/repurchase-ml_1920x1080.png": "51ea8ab3dc497780cd10f970088da2e268f229e27afa772c18cbaf6a53d58c0c",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/strategy_1366x768.png": "b327e6b6f458cb9d1024b2b6d465752b5d00bb645fc689524ff96d2242975576",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/screenshots/strategy_1920x1080.png": "01400c155803e6a16a467349ad0bbc5f26101dfddec98b3ce1e7f34eda1955bc",
+    "reports/bi_runs/s13_1.0.0/FROZEN_DEMO/phase13b_baseline_browser/service_startup.json": "332881c27db8339fb0a4e066ef2a6fba8c586c5b6fd1e38513c18c53336b7dc6",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/20261127_095930_7611776/api_benchmark.csv": "a4d305d2645d166a98fa4814692e51b8de3e5ddd7fe18deb7dfb776e6ab199d5",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/20261127_095930_7611776/api_samples.csv": "3b74bc49b4c0a5ab313ed0db8252971e97c3267518bbab8d249e8b4bbd2bd87a",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/20261127_095930_7611776/browser/browser.json": "64b887cdd333b233a8e8893535db86404f7f882b8ff3c3a5cfba98d9c7bd776d",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/20261127_095930_7611776/runtime.json": "ee2b3956641a60caee96f1643815c8d02b3b88e5fa50f483aafc07794ae59d9f",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/20261127_095930_7611776/verification.csv": "7278544360051cdb7d985c9d0dc9b7ad1c533d624e938b9ef30d35f5ac5374ee",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_contract.json": "305e826d4c1ed2d157837e1e3ddbd2298f31d2c88f832078652f765318c99294",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_api/api_benchmark.csv": "ea38de39129851f80db96458b2750b8f06c794ac531292091e4228df9ea26f13",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_api/api_samples.csv": "fccb324a5c2e10c51f00e31560da574bc0b4802179c99714518bd15db91ace68",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_api/runtime.json": "e936b0415d5ae2340db2cd4e6b36e7166390048a4b041e412515617dd7d70023",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_api/verification.csv": "7278544360051cdb7d985c9d0dc9b7ad1c533d624e938b9ef30d35f5ac5374ee",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/browser.json": "9ae2463c475502a8701be435d14ae2639b18d938c58513fcc2cc42e477f1d77d",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/experience_1366x768.png": "90ec33c3a39b3d0397bdfa60486e44e2dde88ba99fa5f47bc81f1eaf87545f53",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/experience_1920x1080.png": "0a3a19343aac4d02c85ef27608c95108f499d610396dd7d8c6840515e25bb268",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/experiment_1366x768.png": "579fe190a436bea1dd8da1d28c0bc5f47019055d20a34049e3c20e2de08dc4e1",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/experiment_1920x1080.png": "e6f257c8ea67691bb2f603ce6124c56da558ca899ad372192818b812f7c1dae5",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/experiment_itt_1366x768.png": "6611aab8bfeb40cacc4838d4afd35101b59d8b8d71c61410905ffc40bab395a9",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/experiment_itt_1920x1080.png": "6460ea4d90e1bae2e9879fd2a84af0dbc8cda0b69f51c3c311fc30d6c79bd67f",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/governance_1366x768.png": "d48592165ff14f5b3ceb610f074fff2fb4114cd1774e1694610b6fa5c72a80e5",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/governance_1920x1080.png": "75877278b4ae8691c621894da4b32e47585de2e4d248ddce159bc3941459b9df",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/logistics_1366x768.png": "336f5bcda292de36a1040195023c90f15f4d95a1b11b78533b776b539fc9ef0b",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/logistics_1920x1080.png": "5a06bbc4c44de650679cd94a62ad4c6676a6372915829ce6e8ff7bfb8e79efbd",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/optimization_1366x768.png": "109eef16b3f2fb44493186392ad9d48018b20b8e72ad6a6c23cb1ebbd1f669f1",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/optimization_1920x1080.png": "9411b47673af22676b42205c992a18561f1281950edee2ed50c20e2c8235b3b5",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/overview_1366x768.png": "ec44f37196f89ab9b32dc349e8f348522252f75d24718ac3428ca0365cf68e4a",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/overview_1920x1080.png": "bb6be9ae27cd479d33c27ef0df5b37d96c84f56b4029f7b9b4563c6bb99d0099",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/repurchase-ml_1366x768.png": "04dbf6c73e5001f5ae0594aafb343bda6fc3c56d2440ca4f68b42878882201c2",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/repurchase-ml_1920x1080.png": "77ded7d735eb8e7f2610bcb2eaabd6ca1cddc520a043e32439bdec360a45763e",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/strategy_1366x768.png": "b327e6b6f458cb9d1024b2b6d465752b5d00bb645fc689524ff96d2242975576",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_optimized_browser/screenshots/strategy_1920x1080.png": "01400c155803e6a16a467349ad0bbc5f26101dfddec98b3ce1e7f34eda1955bc",
+    "reports/bi_runs/s13_1.0.1/FROZEN_DEMO/phase13b_pytest.xml": "3d161879baca942c69a5252b7d2db600a73453d77d17379e4f86a0fd32f61653",
+    "reports/bi_runs/s13_1.0.1/ISOLATED_MYSQL/phase13b_fixture.json": "6b7e767899877642c66f401122fd44bbd4e806f946b22f536f0c0c1541f06837",
+    "reports/bi_runs/s13_1.0.1/MYSQL/phase13b_ui_hybrid_profile.json": "6d4aaf6702f4399d12ff6e0fc6003e3165328641d432da621b5785f84cf58856",
+    "reports/screenshots/bi_platform/overview_1366.png": "b7f0bbf8b0abd00bc01051db8d28f284a2356e0653338543447bbc4825cb576f",
+    "reports/screenshots/bi_platform/overview_1920.png": "b39cd4ea285ac29254d4bd24cdd6ccb1997a16714474e214486c33c866c06636",
+    "requirements-bi.txt": "8d5665bca51a408a50d1da4cdcd52ae52aec42f491cb63ccf053574b892299e9",
+    "scripts/archive_phase13b.py": "9764eaafdd48306f05d70fae59e8d154d80e1f116f6aa5d468747c4db84a8d83",
+    "scripts/benchmark_dashboard.py": "c9c0fc4b57b799440c2ec60f26c6ca36628fda7f3bf017d67c70b1962b4a4c4c",
+    "scripts/bi_contract_check.py": "5a7ff3c85714d6f7f43ee7ef4a9d274717ff2f4f4a9ef95230d9c5293e7e170a",
+    "scripts/browser_benchmark_bi.py": "40a35e67ca83bd1700534864319ebb91d1c8e7413e55790952bccaf5bb815d4b",
+    "scripts/browser_verify_bi.py": "1ea5fb0ba33e28d51fd38872f15e43ed60aadea2b5713c7722e8de6b360be745",
+    "scripts/build_bi_catalogs.py": "2426de074d744c0d7dacc982d02c5f139fde25c0033b4777756b3ac4599d08fc",
+    "scripts/dashboard_lifecycle.py": "8bb4c8fa9f2508501e92a4f5860405bd28710473044ea796bf96cc83f882b1ea",
+    "scripts/finalize_bi_evidence.py": "97f2eddd4034217acb62f7f56343d6547a476949d08716483b1d5f2a6fdf8774",
+    "scripts/phase13b_lab.py": "0556f2678e63dccba25e293a12fab98746ea23bec5098d91f67bbeda1311e56d",
+    "scripts/start_dashboard.ps1": "f8193a0fe7a14f209982b54b22c36d1b3ecf20c77067dbd680aa339972aedea1",
+    "scripts/stop_dashboard.ps1": "4cb5db12a66392de22ef7392cf8ad5200c702ec1a57c5bfa91029934110d96cf",
+    "scripts/verify_bi_mysql_fixture.py": "d3538227f593fc832a7dfcf5e2fc104337566e85ef19b83de13d81549198ec02",
+    "scripts/verify_dashboard.ps1": "7343f963ab445e42d5cd9d2dd53f98580ee4114d03762286a16375624d0d2e1a",
+    "sql/13_bi_reader_access.sql": "f78e66e104d5dac1e97456352d35e1efdfbc1fad90447d9fdea38056fa27ec7c",
+    "tests/test_bi_decisions.py": "e60a9c63018524f46cbd88b0b8bfe35894d5f326fbf33facf9f3b6ee426ce55d",
+    "tests/test_bi_overview_ui.py": "e4bfa44af03d70020d880808e7ca5c8df98df8c7109a2a591e2c4ec23e074b16",
+    "tests/test_bi_platform.py": "debd63f3332bb122c78e6f0c6fed1f12230ecbb6183b594f805273308f5a009c",
+    "tests/test_bi_queries.py": "2c91ee4e0f0e443deb3f40e2e8c09b35656529d5edc77be27568b7d7867f45b8"
+  },
+  "frozen_tables_receipt": 61,
+  "manifest_sha256": "69cae4c6046399532b2cb16651b9dc4a18ca5450ff2f2149e2af0679efee1f10",
+  "original_manifest": "artifacts/bi_platform/release_archive/s13_1.0.0/manifest.json",
+  "pages": 14,
+  "performance_targets": [
+    {
+      "met": true,
+      "metric": "ordinary_navigation",
+      "scope": "1366x768"
+    },
+    {
+      "met": true,
+      "metric": "ordinary_navigation",
+      "scope": "1920x1080"
+    },
+    {
+      "met": true,
+      "metric": "overview_filter_commit",
+      "scope": "1366x768"
+    },
+    {
+      "met": true,
+      "metric": "overview_filter_commit",
+      "scope": "1920x1080"
+    },
+    {
+      "met": true,
+      "metric": "distinct_cold_aggregation",
+      "scope": "API"
+    },
+    {
+      "met": true,
+      "metric": "sample_size_A",
+      "scope": "API"
+    },
+    {
+      "met": false,
+      "metric": "experiment_sample_size",
+      "scope": "1366x768"
+    },
+    {
+      "met": false,
+      "metric": "experiment_sample_size",
+      "scope": "1920x1080"
+    }
+  ],
+  "statuses": {
+    "Phase 14 目录": {
+      "scope_version": "s13_1.0.1",
+      "status": "READY"
+    },
+    "业务": {
+      "scope_version": "s13_1.0.1",
+      "status": "OFFLINE_DECISION_SUPPORT_ONLY"
+    },
+    "冻结文件指纹": {
+      "scope_version": "s13_1.0.1",
+      "status": "PASS"
+    },
+    "冻结演示": {
+      "scope_version": "s13_1.0.1",
+      "status": "FROZEN_DEMO_VERIFIED"
+    },
+    "应用": {
+      "scope_version": "s13_1.0.1",
+      "status": "APPLICATION_COMPLETE"
+    },
+    "性能": {
+      "scope_version": "s13_1.0.1",
+      "status": "PERFORMANCE_TARGET_PARTIALLY_MET"
+    },
+    "正式 MySQL": {
+      "scope_version": "s13_1.0.0",
+      "status": "MYSQL_INTEGRATION_VERIFIED"
+    },
+    "正式 MySQL 新版联调": {
+      "scope_version": "s13_1.0.1",
+      "status": "NOT_RUN"
+    },
+    "正式数据库指纹": {
+      "scope_version": "s13_1.0.0",
+      "status": "DATABASE_FINGERPRINTS_VERIFIED"
+    },
+    "浏览器": {
+      "scope_version": "s13_1.0.1",
+      "status": "BROWSER_E2E_VERIFIED"
+    },
+    "自动化": {
+      "scope_version": "s13_1.0.1",
+      "status": "PASS"
+    },
+    "隔离 MySQL": {
+      "scope_version": "s13_1.0.1",
+      "status": "PASS"
+    }
+  },
+  "verified_frozen_files": 853
+}

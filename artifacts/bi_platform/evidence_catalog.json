@@ -1,0 +1,160 @@
+[
+  {
+    "data_nature": "DERIVED_OBSERVED",
+    "evidence_id": "order_grain",
+    "phase": 3,
+    "release_version": null,
+    "research_version": null,
+    "source_file": "sql/03_business_analysis.sql",
+    "source_sha256": "7ce91b6e8cc0bc25b3b62aa65b39a69970a48379b97166249f6c831efcfb6233",
+    "source_tables": [
+      "fact_orders"
+    ],
+    "summary": "一笔一单，已送达商品金额构成 GMV。运费及支付独立。"
+  },
+  {
+    "data_nature": "DERIVED_OBSERVED",
+    "evidence_id": "item_grain",
+    "phase": 4,
+    "release_version": null,
+    "research_version": null,
+    "source_file": "reports/04_product_seller_analysis_report.md",
+    "source_sha256": "d3efe346f094d3c09932a81fc8339b1c7e6e33e6ef6aef663a74a14e63aefa15",
+    "source_tables": [
+      "fact_order_items",
+      "dim_products",
+      "dim_categories"
+    ],
+    "summary": "明细按订单与行编号唯一，商品金额与订单金额对账。"
+  },
+  {
+    "data_nature": "DERIVED_OBSERVED",
+    "evidence_id": "rfm_window",
+    "phase": 5,
+    "release_version": null,
+    "research_version": null,
+    "source_file": "reports/05_rfm_analysis_report.md",
+    "source_sha256": "29e23c642da78e2d274648b409f2ce1a63186c0756d1bcea1c0c1ee69b2fe375",
+    "source_tables": [
+      "fact_customer_behavior"
+    ],
+    "summary": "主窗以最终送达订单回看。真实客户按稳定客户标识识别。"
+  },
+  {
+    "data_nature": "DERIVED_OBSERVED",
+    "evidence_id": "retention_denom",
+    "phase": 6,
+    "release_version": null,
+    "research_version": null,
+    "source_file": "reports/06_retention_analysis_report.md",
+    "source_sha256": "2e3afe2491e24f36a3960d5a29e64951106cfb5dfa58d2e00607f76ae11560c2",
+    "source_tables": [],
+    "summary": "订单、跨日、跨月复购分开。固定窗需要可观察，KM 继承原风险集。"
+  },
+  {
+    "data_nature": "DERIVED_OBSERVED",
+    "evidence_id": "seller_attribution",
+    "phase": 7,
+    "release_version": null,
+    "research_version": null,
+    "source_file": "reports/07_seller_operation_analysis_report.md",
+    "source_sha256": "7ea2c9b9e984fd805484b2d2dcb68d6650e47e317ec7d65e39068acec7e123bf",
+    "source_tables": [],
+    "summary": "观察期内的无订单状态用于运营筛查。"
+  },
+  {
+    "data_nature": "DERIVED_OBSERVED",
+    "evidence_id": "strict_delivery",
+    "phase": 8,
+    "release_version": null,
+    "research_version": null,
+    "source_file": "reports/08_logistics_analysis_report.md",
+    "source_sha256": "df818c1dd849d7323aa4fd280bce80a34fb2e1ef4dd0e31095066783320a4339",
+    "source_tables": [],
+    "summary": "严格送达和严格单商家分别使用原定义。"
+  },
+  {
+    "data_nature": "FROZEN_LOCKED_EVALUATION",
+    "evidence_id": "logistics_model",
+    "phase": 9,
+    "release_version": null,
+    "research_version": "s9_931ec56ea5592e04abda",
+    "source_file": "reports/09_logistics_ml_report.md",
+    "source_sha256": "96dd9c2a5acfec5a1328033c19c432d4f7429675761b5dfe67d9de0f21b11784",
+    "source_tables": [],
+    "summary": "T0/T1/T2 指标按预测时点、目标及评价集查询。T2 用于影子评估和人工复核。"
+  },
+  {
+    "data_nature": "OBSERVATIONAL_ASSOCIATION",
+    "evidence_id": "experience_or",
+    "phase": 10,
+    "release_version": null,
+    "research_version": "s10_2d95905aade2baf1a2e",
+    "source_file": "reports/10_customer_experience_report.md",
+    "source_sha256": "6fc7b1757e1bb3c0b2003aa1d46523ceb9319778788f93dff689909c8cae9f4a",
+    "source_tables": [],
+    "summary": "延迟送达与负面评价的调整关联来自观察数据。文本标签的人评验证单独报告。"
+  },
+  {
+    "data_nature": "FROZEN_LOCKED_EVALUATION",
+    "evidence_id": "repurchase_business_status",
+    "phase": 11,
+    "release_version": "s11pub_38c4426e7ff0e061a3",
+    "research_version": "s11_997203216531794a1a",
+    "source_file": "reports/11_customer_repurchase_ml_release_report.md",
+    "source_sha256": "2e19fef4f5655487b1eaf2d9cc3099a205e1ef1dfe1af046afb3547fdbad712c",
+    "source_tables": [
+      "fact_customer_repurchase_model_metrics"
+    ],
+    "summary": "U0 优先保留业务规则，U1 排序信号证据不足，U2 未显示稳定增量。所有名单仅供复核与随机试验。"
+  },
+  {
+    "data_nature": "SIMULATED_NOT_OBSERVED",
+    "evidence_id": "strategy_economics",
+    "phase": 12,
+    "release_version": "s12pub_c384b49a8373302dd2",
+    "research_version": "s12_bc2deec68b1ee1f9f4",
+    "source_file": "reports/12_business_strategy_report.md",
+    "source_sha256": "fe26a892bb98906106a2b7b0d06b831d07328e21349df75f405627d3c5d349bd",
+    "source_tables": [
+      "fact_strategy_scenario_result",
+      "fact_strategy_assumption"
+    ],
+    "summary": "成本与因果增量采用冻结假设，动态结果受当前参数约束。"
+  },
+  {
+    "data_nature": "FROZEN_DESIGN",
+    "evidence_id": "experiment_capacity",
+    "phase": 12,
+    "release_version": "s12pub_c384b49a8373302dd2",
+    "research_version": "s12_bc2deec68b1ee1f9f4",
+    "source_file": "reports/12_business_strategy_report.md",
+    "source_sha256": "fe26a892bb98906106a2b7b0d06b831d07328e21349df75f405627d3c5d349bd",
+    "source_tables": [
+      "fact_experiment_design"
+    ],
+    "summary": "历史容量用于实验可行性评估，实时招募资格未知。"
+  },
+  {
+    "data_nature": "HISTORICAL_PUBLICATION_RECEIPT",
+    "evidence_id": "database_release",
+    "phase": 12,
+    "release_version": "s12pub_c384b49a8373302dd2",
+    "research_version": "s12_bc2deec68b1ee1f9f4",
+    "source_file": "reports/12_business_strategy_release_report.md",
+    "source_sha256": "f9cb3d85094253462f0023c6b5fd5e7d3d81ab77a4d25f1954032cd5f8393ca7",
+    "source_tables": [
+      "fact_experiment_assignment",
+      "fact_experiment_design",
+      "fact_experiment_simulation",
+      "fact_strategy_assumption",
+      "fact_strategy_candidate",
+      "fact_strategy_governance",
+      "fact_strategy_priority",
+      "fact_strategy_resource_allocation",
+      "fact_strategy_scenario_result",
+      "fact_strategy_sensitivity"
+    ],
+    "summary": "最近发布证明与当前 BI 会话的连接和指纹状态分别核验。"
+  }
+]

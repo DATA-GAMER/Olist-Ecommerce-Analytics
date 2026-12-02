@@ -1,0 +1,14 @@
+{
+  "reviewed_source_sha256": {
+    "src/01_check_data.py": "647a73d8c6c845fb1437d1390e2baec9cbfbce937e6d2a48f3a5223c105276ab",
+    "src/02_load_mysql.py": "4b94e37d0854fe025d3c335c5bb7abbe7caa0981531195c7e169a232784c9c74",
+    "src/08_logistics_report.py": "f51c116e87bb11955dd54af0b968a9838ae517b4b16b2171c41e58fc3b512d5c",
+    "src/09_ml_report.py": "e5e9151160f38f807aac49514c22176ec19a9cf323c142b31844727f6adc9399",
+    "src/10_review_embeddings.py": "acd0a572ba7b3d67d2ee37eee1ca58d77c7ce5132df1ea1c3d0f3a2e3605206b",
+    "src/10_review_report.py": "f15ab4def944e4acca1a8e6b8518277e1cd1a6d2c22c01b85ec0f23f3fa2b62b",
+    "src/11_repurchase_report.py": "50282a6f0d1ccb9d1c0ca077b39c59a201257fd4fef007a7b9fd1dfebd149108",
+    "src/12_strategy_reporting.py": "523883bb5c8e6ff321c2e7b579377a930ee9a8010946b03c9f555f06ff70e600",
+    "src/publish_customer_repurchase_ml.py": "7a9db79119525477c6cce62b107f0f3b22e1e84045a853f2523ab06ebd35ab21"
+  },
+  "scope": "phase16.1_reviewed_source_migration"
+}

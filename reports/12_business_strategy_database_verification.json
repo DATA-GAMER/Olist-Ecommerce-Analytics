@@ -1,0 +1,483 @@
+{
+  "checks": [
+    {
+      "check": "MySQL version",
+      "status": "PASS"
+    },
+    {
+      "check": "Authenticated MySQL account",
+      "status": "PASS"
+    },
+    {
+      "check": "Selected database",
+      "status": "PASS"
+    },
+    {
+      "check": "MySQL strict session mode",
+      "status": "PASS"
+    },
+    {
+      "check": "Database and client character sets",
+      "status": "PASS"
+    },
+    {
+      "check": "Phase 12 publication lock",
+      "status": "PASS"
+    },
+    {
+      "check": "Research completion status",
+      "status": "PASS"
+    },
+    {
+      "check": "Research manifest signed content",
+      "status": "PASS"
+    },
+    {
+      "check": "Research source code",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen Phase 12 results",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream files",
+      "status": "PASS"
+    },
+    {
+      "check": "Active research manifest fingerprint",
+      "status": "PASS"
+    },
+    {
+      "check": "51 actual upstream tables before independent verification",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_candidate complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_assumption complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_scenario_result complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_resource_allocation complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_sensitivity complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_priority complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_design complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_assignment complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_experiment_simulation complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance InnoDB base table",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance UTF-8 table collation",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance typed fields, order and nullability",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance primary and secondary index definitions",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance enforced range and offline constraints",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance frozen CSV projection",
+      "status": "PASS"
+    },
+    {
+      "check": "fact_strategy_governance complete row parity",
+      "status": "PASS"
+    },
+    {
+      "check": "candidate strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "scenario strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "allocation strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "priority strategy governance coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "Assignment experiment design coverage",
+      "status": "PASS"
+    },
+    {
+      "check": "Experiment assignment unit uniqueness",
+      "status": "PASS"
+    },
+    {
+      "check": "Ten official MySQL checksums",
+      "status": "PASS"
+    },
+    {
+      "check": "51 actual upstream tables after independent verification",
+      "status": "PASS"
+    },
+    {
+      "check": "Research completion status",
+      "status": "PASS"
+    },
+    {
+      "check": "Research manifest signed content",
+      "status": "PASS"
+    },
+    {
+      "check": "Research source code",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen Phase 12 results",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream files",
+      "status": "PASS"
+    }
+  ],
+  "checksums": {
+    "ecommerce_analysis.fact_experiment_assignment": 1956225917,
+    "ecommerce_analysis.fact_experiment_design": 3065265462,
+    "ecommerce_analysis.fact_experiment_simulation": 2423680365,
+    "ecommerce_analysis.fact_strategy_assumption": 1432516486,
+    "ecommerce_analysis.fact_strategy_candidate": 2208023442,
+    "ecommerce_analysis.fact_strategy_governance": 3614362296,
+    "ecommerce_analysis.fact_strategy_priority": 1168529819,
+    "ecommerce_analysis.fact_strategy_resource_allocation": 1601622509,
+    "ecommerce_analysis.fact_strategy_scenario_result": 2113699201,
+    "ecommerce_analysis.fact_strategy_sensitivity": 2597380964
+  },
+  "connection": {
+    "account": "olist_publisher@localhost",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_unicode_ci",
+    "database": "ecommerce_analysis",
+    "max_allowed_packet": 67108864,
+    "sql_mode": [
+      "ERROR_FOR_DIVISION_BY_ZERO",
+      "NO_ENGINE_SUBSTITUTION",
+      "NO_ZERO_DATE",
+      "NO_ZERO_IN_DATE",
+      "ONLY_FULL_GROUP_BY",
+      "STRICT_TRANS_TABLES"
+    ],
+    "version": "8.0.36"
+  },
+  "operation_id": "20261126_175840_381468",
+  "rows": {
+    "fact_experiment_assignment": 93472,
+    "fact_experiment_design": 2160,
+    "fact_experiment_simulation": 18,
+    "fact_strategy_assumption": 78,
+    "fact_strategy_candidate": 239792,
+    "fact_strategy_governance": 32,
+    "fact_strategy_priority": 60689,
+    "fact_strategy_resource_allocation": 782,
+    "fact_strategy_scenario_result": 8460,
+    "fact_strategy_sensitivity": 132
+  },
+  "status": "DATABASE_RELEASED_AND_VERIFIED",
+  "upstream_database_checksums": {
+    "ecommerce_analysis.category_translation": 3488287972,
+    "ecommerce_analysis.customers": 2317355235,
+    "ecommerce_analysis.dim_categories": 263107098,
+    "ecommerce_analysis.dim_products": 666273511,
+    "ecommerce_analysis.dim_sellers": 2303188194,
+    "ecommerce_analysis.fact_category_competition": 2770877738,
+    "ecommerce_analysis.fact_customer_behavior": 2175647961,
+    "ecommerce_analysis.fact_customer_experience_action": 4043559718,
+    "ecommerce_analysis.fact_customer_marketing_action": 2217918699,
+    "ecommerce_analysis.fact_customer_purchase_days": 742717175,
+    "ecommerce_analysis.fact_customer_purchase_events": 3328349089,
+    "ecommerce_analysis.fact_customer_recommendation_candidate": 694130800,
+    "ecommerce_analysis.fact_customer_repurchase_budget": 97351808,
+    "ecommerce_analysis.fact_customer_repurchase_label": 1032646881,
+    "ecommerce_analysis.fact_customer_repurchase_model_metrics": 951060063,
+    "ecommerce_analysis.fact_customer_repurchase_prediction": 1065907279,
+    "ecommerce_analysis.fact_customer_repurchase_segmentation": 1641177411,
+    "ecommerce_analysis.fact_customer_repurchase_snapshot": 1325001383,
+    "ecommerce_analysis.fact_customer_review_analysis": 3231597716,
+    "ecommerce_analysis.fact_customer_review_dimension": 4235659213,
+    "ecommerce_analysis.fact_customer_review_monthly": 2360269294,
+    "ecommerce_analysis.fact_logistics_action": 4175590788,
+    "ecommerce_analysis.fact_logistics_bottleneck": 1041438804,
+    "ecommerce_analysis.fact_logistics_category": 3174152232,
+    "ecommerce_analysis.fact_logistics_monthly": 84084110,
+    "ecommerce_analysis.fact_logistics_route": 334983052,
+    "ecommerce_analysis.fact_ml_dataset_split": 3145792053,
+    "ecommerce_analysis.fact_ml_feature_importance": 2085630959,
+    "ecommerce_analysis.fact_ml_model_metrics": 3807412694,
+    "ecommerce_analysis.fact_ml_order_features": 2144420403,
+    "ecommerce_analysis.fact_ml_order_predictions": 1901154199,
+    "ecommerce_analysis.fact_ml_order_targets": 1913650619,
+    "ecommerce_analysis.fact_ml_risk_action": 1070648632,
+    "ecommerce_analysis.fact_order_fulfillment": 2496463172,
+    "ecommerce_analysis.fact_order_items": 3052285968,
+    "ecommerce_analysis.fact_orders": 2820639731,
+    "ecommerce_analysis.fact_review_complaint_bridge": 1927269588,
+    "ecommerce_analysis.fact_review_text_analysis": 657298384,
+    "ecommerce_analysis.fact_review_topic": 3259046777,
+    "ecommerce_analysis.fact_seller_category": 516017497,
+    "ecommerce_analysis.fact_seller_cohort": 2664548221,
+    "ecommerce_analysis.fact_seller_monthly": 865347464,
+    "ecommerce_analysis.fact_seller_operation": 3044621294,
+    "ecommerce_analysis.fact_seller_segmentation": 2679132424,
+    "ecommerce_analysis.geolocation": 1229700248,
+    "ecommerce_analysis.order_items": 2058807150,
+    "ecommerce_analysis.order_payments": 3210403026,
+    "ecommerce_analysis.order_reviews": 1864777725,
+    "ecommerce_analysis.orders": 1127600582,
+    "ecommerce_analysis.products": 1097365786,
+    "ecommerce_analysis.sellers": 1931859084
+  }
+}

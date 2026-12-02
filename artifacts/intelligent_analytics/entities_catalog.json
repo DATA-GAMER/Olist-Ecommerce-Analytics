@@ -1,0 +1,543 @@
+{
+  "states": {
+    "AC": [
+      "Acre",
+      "阿克里"
+    ],
+    "AL": [
+      "Alagoas",
+      "阿拉戈斯"
+    ],
+    "AP": [
+      "Amapá",
+      "阿马帕"
+    ],
+    "AM": [
+      "Amazonas",
+      "亚马孙"
+    ],
+    "BA": [
+      "Bahia",
+      "巴伊亚"
+    ],
+    "CE": [
+      "Ceará",
+      "塞阿拉"
+    ],
+    "DF": [
+      "Distrito Federal",
+      "联邦区",
+      "巴西利亚"
+    ],
+    "ES": [
+      "Espírito Santo",
+      "圣埃斯皮里图"
+    ],
+    "GO": [
+      "Goiás",
+      "戈亚斯"
+    ],
+    "MA": [
+      "Maranhão",
+      "马拉尼昂"
+    ],
+    "MT": [
+      "Mato Grosso",
+      "马托格罗索"
+    ],
+    "MS": [
+      "Mato Grosso do Sul",
+      "南马托格罗索"
+    ],
+    "MG": [
+      "Minas Gerais",
+      "米纳斯吉拉斯"
+    ],
+    "PA": [
+      "Pará",
+      "帕拉"
+    ],
+    "PB": [
+      "Paraíba",
+      "帕拉伊巴"
+    ],
+    "PR": [
+      "Paraná",
+      "巴拉那"
+    ],
+    "PE": [
+      "Pernambuco",
+      "伯南布哥"
+    ],
+    "PI": [
+      "Piauí",
+      "皮奥伊"
+    ],
+    "RJ": [
+      "Rio de Janeiro",
+      "里约热内卢",
+      "里约"
+    ],
+    "RN": [
+      "Rio Grande do Norte",
+      "北里奥格兰德"
+    ],
+    "RS": [
+      "Rio Grande do Sul",
+      "南里奥格兰德"
+    ],
+    "RO": [
+      "Rondônia",
+      "朗多尼亚"
+    ],
+    "RR": [
+      "Roraima",
+      "罗赖马"
+    ],
+    "SC": [
+      "Santa Catarina",
+      "圣卡塔琳娜"
+    ],
+    "SP": [
+      "São Paulo",
+      "圣保罗"
+    ],
+    "SE": [
+      "Sergipe",
+      "塞尔希培"
+    ],
+    "TO": [
+      "Tocantins",
+      "托坎廷斯"
+    ]
+  },
+  "cities": {
+    "sao paulo": [
+      "São Paulo",
+      "圣保罗"
+    ],
+    "rio de janeiro": [
+      "Rio de Janeiro",
+      "里约热内卢",
+      "里约"
+    ],
+    "belo horizonte": [
+      "Belo Horizonte",
+      "贝洛奥里藏特"
+    ],
+    "brasilia": [
+      "Brasília",
+      "巴西利亚"
+    ],
+    "curitiba": [
+      "Curitiba",
+      "库里蒂巴"
+    ],
+    "salvador": [
+      "Salvador",
+      "萨尔瓦多"
+    ]
+  },
+  "categories": [
+    {
+      "category_id": "beleza_saude",
+      "english": "health_beauty",
+      "chinese": "健康美容"
+    },
+    {
+      "category_id": "informatica_acessorios",
+      "english": "computers_accessories",
+      "chinese": "电脑配件"
+    },
+    {
+      "category_id": "automotivo",
+      "english": "auto",
+      "chinese": "汽车用品"
+    },
+    {
+      "category_id": "cama_mesa_banho",
+      "english": "bed_bath_table",
+      "chinese": "床品卫浴餐桌"
+    },
+    {
+      "category_id": "moveis_decoracao",
+      "english": "furniture_decor",
+      "chinese": "家具装饰"
+    },
+    {
+      "category_id": "esporte_lazer",
+      "english": "sports_leisure",
+      "chinese": "运动休闲"
+    },
+    {
+      "category_id": "perfumaria",
+      "english": "perfumery",
+      "chinese": null
+    },
+    {
+      "category_id": "utilidades_domesticas",
+      "english": "housewares",
+      "chinese": "家居用品"
+    },
+    {
+      "category_id": "telefonia",
+      "english": "telephony",
+      "chinese": "电话通讯"
+    },
+    {
+      "category_id": "relogios_presentes",
+      "english": "watches_gifts",
+      "chinese": "钟表礼品"
+    },
+    {
+      "category_id": "alimentos_bebidas",
+      "english": "food_drink",
+      "chinese": null
+    },
+    {
+      "category_id": "bebes",
+      "english": "baby",
+      "chinese": null
+    },
+    {
+      "category_id": "papelaria",
+      "english": "stationery",
+      "chinese": null
+    },
+    {
+      "category_id": "tablets_impressao_imagem",
+      "english": "tablets_printing_image",
+      "chinese": null
+    },
+    {
+      "category_id": "brinquedos",
+      "english": "toys",
+      "chinese": "玩具"
+    },
+    {
+      "category_id": "telefonia_fixa",
+      "english": "fixed_telephony",
+      "chinese": null
+    },
+    {
+      "category_id": "ferramentas_jardim",
+      "english": "garden_tools",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_bolsas_e_acessorios",
+      "english": "fashion_bags_accessories",
+      "chinese": null
+    },
+    {
+      "category_id": "eletroportateis",
+      "english": "small_appliances",
+      "chinese": null
+    },
+    {
+      "category_id": "consoles_games",
+      "english": "consoles_games",
+      "chinese": null
+    },
+    {
+      "category_id": "audio",
+      "english": "audio",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_calcados",
+      "english": "fashion_shoes",
+      "chinese": null
+    },
+    {
+      "category_id": "cool_stuff",
+      "english": "cool_stuff",
+      "chinese": null
+    },
+    {
+      "category_id": "malas_acessorios",
+      "english": "luggage_accessories",
+      "chinese": null
+    },
+    {
+      "category_id": "climatizacao",
+      "english": "air_conditioning",
+      "chinese": null
+    },
+    {
+      "category_id": "construcao_ferramentas_construcao",
+      "english": "construction_tools_construction",
+      "chinese": null
+    },
+    {
+      "category_id": "moveis_cozinha_area_de_servico_jantar_e_jardim",
+      "english": "kitchen_dining_laundry_garden_furniture",
+      "chinese": null
+    },
+    {
+      "category_id": "construcao_ferramentas_jardim",
+      "english": "costruction_tools_garden",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_roupa_masculina",
+      "english": "fashion_male_clothing",
+      "chinese": null
+    },
+    {
+      "category_id": "pet_shop",
+      "english": "pet_shop",
+      "chinese": null
+    },
+    {
+      "category_id": "moveis_escritorio",
+      "english": "office_furniture",
+      "chinese": null
+    },
+    {
+      "category_id": "market_place",
+      "english": "market_place",
+      "chinese": null
+    },
+    {
+      "category_id": "eletronicos",
+      "english": "electronics",
+      "chinese": null
+    },
+    {
+      "category_id": "eletrodomesticos",
+      "english": "home_appliances",
+      "chinese": null
+    },
+    {
+      "category_id": "artigos_de_festas",
+      "english": "party_supplies",
+      "chinese": null
+    },
+    {
+      "category_id": "casa_conforto",
+      "english": "home_confort",
+      "chinese": null
+    },
+    {
+      "category_id": "construcao_ferramentas_ferramentas",
+      "english": "costruction_tools_tools",
+      "chinese": null
+    },
+    {
+      "category_id": "agro_industria_e_comercio",
+      "english": "agro_industry_and_commerce",
+      "chinese": null
+    },
+    {
+      "category_id": "moveis_colchao_e_estofado",
+      "english": "furniture_mattress_and_upholstery",
+      "chinese": null
+    },
+    {
+      "category_id": "livros_tecnicos",
+      "english": "books_technical",
+      "chinese": null
+    },
+    {
+      "category_id": "casa_construcao",
+      "english": "home_construction",
+      "chinese": null
+    },
+    {
+      "category_id": "instrumentos_musicais",
+      "english": "musical_instruments",
+      "chinese": null
+    },
+    {
+      "category_id": "moveis_sala",
+      "english": "furniture_living_room",
+      "chinese": null
+    },
+    {
+      "category_id": "construcao_ferramentas_iluminacao",
+      "english": "construction_tools_lights",
+      "chinese": null
+    },
+    {
+      "category_id": "industria_comercio_e_negocios",
+      "english": "industry_commerce_and_business",
+      "chinese": null
+    },
+    {
+      "category_id": "alimentos",
+      "english": "food",
+      "chinese": null
+    },
+    {
+      "category_id": "artes",
+      "english": "art",
+      "chinese": null
+    },
+    {
+      "category_id": "moveis_quarto",
+      "english": "furniture_bedroom",
+      "chinese": null
+    },
+    {
+      "category_id": "livros_interesse_geral",
+      "english": "books_general_interest",
+      "chinese": null
+    },
+    {
+      "category_id": "construcao_ferramentas_seguranca",
+      "english": "construction_tools_safety",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_underwear_e_moda_praia",
+      "english": "fashion_underwear_beach",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_esporte",
+      "english": "fashion_sport",
+      "chinese": null
+    },
+    {
+      "category_id": "sinalizacao_e_seguranca",
+      "english": "signaling_and_security",
+      "chinese": null
+    },
+    {
+      "category_id": "pcs",
+      "english": "computers",
+      "chinese": null
+    },
+    {
+      "category_id": "artigos_de_natal",
+      "english": "christmas_supplies",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_roupa_feminina",
+      "english": "fashio_female_clothing",
+      "chinese": null
+    },
+    {
+      "category_id": "eletrodomesticos_2",
+      "english": "home_appliances_2",
+      "chinese": null
+    },
+    {
+      "category_id": "livros_importados",
+      "english": "books_imported",
+      "chinese": null
+    },
+    {
+      "category_id": "bebidas",
+      "english": "drinks",
+      "chinese": null
+    },
+    {
+      "category_id": "cine_foto",
+      "english": "cine_photo",
+      "chinese": null
+    },
+    {
+      "category_id": "la_cuisine",
+      "english": "la_cuisine",
+      "chinese": null
+    },
+    {
+      "category_id": "musica",
+      "english": "music",
+      "chinese": null
+    },
+    {
+      "category_id": "casa_conforto_2",
+      "english": "home_comfort_2",
+      "chinese": null
+    },
+    {
+      "category_id": "portateis_casa_forno_e_cafe",
+      "english": "small_appliances_home_oven_and_coffee",
+      "chinese": null
+    },
+    {
+      "category_id": "cds_dvds_musicais",
+      "english": "cds_dvds_musicals",
+      "chinese": null
+    },
+    {
+      "category_id": "dvds_blu_ray",
+      "english": "dvds_blu_ray",
+      "chinese": null
+    },
+    {
+      "category_id": "flores",
+      "english": "flowers",
+      "chinese": null
+    },
+    {
+      "category_id": "artes_e_artesanato",
+      "english": "arts_and_craftmanship",
+      "chinese": null
+    },
+    {
+      "category_id": "fraldas_higiene",
+      "english": "diapers_and_hygiene",
+      "chinese": null
+    },
+    {
+      "category_id": "fashion_roupa_infanto_juvenil",
+      "english": "fashion_childrens_clothes",
+      "chinese": null
+    },
+    {
+      "category_id": "seguros_e_servicos",
+      "english": "security_and_services",
+      "chinese": null
+    }
+  ],
+  "orders": {
+    "delivered": "已送达",
+    "shipped": "已发货",
+    "canceled": "取消",
+    "unavailable": "无法供货",
+    "invoiced": "已开票",
+    "processing": "处理中",
+    "created": "已创建",
+    "approved": "已批准"
+  },
+  "rfm_segments": {
+    "source": "Phase 05 已冻结分层目录",
+    "tool": "analyze_customer_segment"
+  },
+  "seller_segments": {
+    "source": "Phase 07 冻结分层",
+    "allowed_tool": "query_seller_risk"
+  },
+  "logistics_scenarios": {
+    "T0": "下单时",
+    "T1": "审核完成",
+    "T2": "交承运商"
+  },
+  "repurchase_scenarios": {
+    "U0": "首购日结束",
+    "U1": "首购日订单最早可核实签收",
+    "U2": "首购日订单最早可核实签收后 7 天"
+  },
+  "strategies": {
+    "rule": "简单规则",
+    "milp_base": "基准优化",
+    "milp_robust": "稳健优化"
+  },
+  "experiments": {
+    "A": "客户触达",
+    "B": "客户分层投放",
+    "C": "物流线路",
+    "D": "商家干预"
+  },
+  "models": [
+    "Dummy",
+    "LightGBM",
+    "LogisticRegression",
+    "XGBoost"
+  ]
+}

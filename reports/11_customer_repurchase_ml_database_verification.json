@@ -1,0 +1,628 @@
+{
+  "checks": [
+    {
+      "check": "MySQL version",
+      "status": "PASS"
+    },
+    {
+      "check": "Authenticated MySQL account",
+      "status": "PASS"
+    },
+    {
+      "check": "Selected database",
+      "status": "PASS"
+    },
+    {
+      "check": "MySQL strict session mode",
+      "status": "PASS"
+    },
+    {
+      "check": "Database and client character sets",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen publication input index SHA-256",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen research version",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen input files",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen CSVs, figures, reports and model artifact SHA-256",
+      "status": "PASS"
+    },
+    {
+      "check": "Upstream registry SHA-256",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream table baseline count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream file baseline count",
+      "status": "PASS"
+    },
+    {
+      "check": "646 upstream file fingerprints",
+      "status": "PASS"
+    },
+    {
+      "check": "Original research manifest version",
+      "status": "PASS"
+    },
+    {
+      "check": "Original research source hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "All three business gates preserve offline-only status",
+      "status": "PASS"
+    },
+    {
+      "check": "Active research version",
+      "status": "PASS"
+    },
+    {
+      "check": "Active database release version",
+      "status": "PASS"
+    },
+    {
+      "check": "Active frozen publication input index",
+      "status": "PASS"
+    },
+    {
+      "check": "All eight official tables present",
+      "status": "PASS"
+    },
+    {
+      "check": "43 upstream database checksums before independent verification",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen snapshot row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen label row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen prediction row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen model_metrics row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen budget row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen segmentation row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen action row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen recommendation row count",
+      "status": "PASS"
+    },
+    {
+      "check": "正式表集合",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_snapshot 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_label 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 概率范围数据库约束",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_prediction 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_model_metrics 锁定样本及阳性数与发布标签汇总一致",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_budget 锁定样本及阳性数与发布标签汇总一致",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_repurchase_segmentation 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_marketing_action 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "正式 fact_customer_recommendation_candidate 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "正式每个场景用户标签覆盖三结局和三个窗口",
+      "status": "PASS"
+    },
+    {
+      "check": "Official row counts agree with release receipt",
+      "status": "PASS"
+    },
+    {
+      "check": "Official MySQL checksums agree with release receipt",
+      "status": "PASS"
+    },
+    {
+      "check": "43 upstream database checksums after independent verification",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen publication files after independent verification",
+      "status": "PASS"
+    },
+    {
+      "check": "646 upstream files after independent verification",
+      "status": "PASS"
+    }
+  ],
+  "checksums": {
+    "ecommerce_analysis.fact_customer_marketing_action": 2217918699,
+    "ecommerce_analysis.fact_customer_recommendation_candidate": 694130800,
+    "ecommerce_analysis.fact_customer_repurchase_budget": 97351808,
+    "ecommerce_analysis.fact_customer_repurchase_label": 1032646881,
+    "ecommerce_analysis.fact_customer_repurchase_model_metrics": 951060063,
+    "ecommerce_analysis.fact_customer_repurchase_prediction": 1065907279,
+    "ecommerce_analysis.fact_customer_repurchase_segmentation": 1641177411,
+    "ecommerce_analysis.fact_customer_repurchase_snapshot": 1325001383
+  },
+  "connection": {
+    "account": "olist_publisher@localhost",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_unicode_ci",
+    "database": "ecommerce_analysis",
+    "max_allowed_packet": 67108864,
+    "sql_mode": [
+      "ERROR_FOR_DIVISION_BY_ZERO",
+      "NO_ENGINE_SUBSTITUTION",
+      "NO_ZERO_DATE",
+      "NO_ZERO_IN_DATE",
+      "ONLY_FULL_GROUP_BY",
+      "STRICT_TRANS_TABLES"
+    ],
+    "version": "8.0.36"
+  },
+  "operation_id": "20261126_154923_541206",
+  "release_version": "s11pub_38c4426e7ff0e061a3",
+  "rows": {
+    "fact_customer_marketing_action": 2310,
+    "fact_customer_recommendation_candidate": 36240,
+    "fact_customer_repurchase_budget": 90,
+    "fact_customer_repurchase_label": 2425113,
+    "fact_customer_repurchase_model_metrics": 141,
+    "fact_customer_repurchase_prediction": 2069666,
+    "fact_customer_repurchase_segmentation": 23090,
+    "fact_customer_repurchase_snapshot": 269457
+  },
+  "upstream_database_checksums": {
+    "ecommerce_analysis.category_translation": 3488287972,
+    "ecommerce_analysis.customers": 2317355235,
+    "ecommerce_analysis.dim_categories": 263107098,
+    "ecommerce_analysis.dim_products": 666273511,
+    "ecommerce_analysis.dim_sellers": 2303188194,
+    "ecommerce_analysis.fact_category_competition": 2770877738,
+    "ecommerce_analysis.fact_customer_behavior": 2175647961,
+    "ecommerce_analysis.fact_customer_experience_action": 4043559718,
+    "ecommerce_analysis.fact_customer_purchase_days": 742717175,
+    "ecommerce_analysis.fact_customer_purchase_events": 3328349089,
+    "ecommerce_analysis.fact_customer_review_analysis": 3231597716,
+    "ecommerce_analysis.fact_customer_review_dimension": 4235659213,
+    "ecommerce_analysis.fact_customer_review_monthly": 2360269294,
+    "ecommerce_analysis.fact_logistics_action": 4175590788,
+    "ecommerce_analysis.fact_logistics_bottleneck": 1041438804,
+    "ecommerce_analysis.fact_logistics_category": 3174152232,
+    "ecommerce_analysis.fact_logistics_monthly": 84084110,
+    "ecommerce_analysis.fact_logistics_route": 334983052,
+    "ecommerce_analysis.fact_ml_dataset_split": 3145792053,
+    "ecommerce_analysis.fact_ml_feature_importance": 2085630959,
+    "ecommerce_analysis.fact_ml_model_metrics": 3807412694,
+    "ecommerce_analysis.fact_ml_order_features": 2144420403,
+    "ecommerce_analysis.fact_ml_order_predictions": 1901154199,
+    "ecommerce_analysis.fact_ml_order_targets": 1913650619,
+    "ecommerce_analysis.fact_ml_risk_action": 1070648632,
+    "ecommerce_analysis.fact_order_fulfillment": 2496463172,
+    "ecommerce_analysis.fact_order_items": 3052285968,
+    "ecommerce_analysis.fact_orders": 2820639731,
+    "ecommerce_analysis.fact_review_complaint_bridge": 1927269588,
+    "ecommerce_analysis.fact_review_text_analysis": 657298384,
+    "ecommerce_analysis.fact_review_topic": 3259046777,
+    "ecommerce_analysis.fact_seller_category": 516017497,
+    "ecommerce_analysis.fact_seller_cohort": 2664548221,
+    "ecommerce_analysis.fact_seller_monthly": 865347464,
+    "ecommerce_analysis.fact_seller_operation": 3044621294,
+    "ecommerce_analysis.fact_seller_segmentation": 2679132424,
+    "ecommerce_analysis.geolocation": 1229700248,
+    "ecommerce_analysis.order_items": 2058807150,
+    "ecommerce_analysis.order_payments": 3210403026,
+    "ecommerce_analysis.order_reviews": 1864777725,
+    "ecommerce_analysis.orders": 1127600582,
+    "ecommerce_analysis.products": 1097365786,
+    "ecommerce_analysis.sellers": 1931859084
+  },
+  "verified_at": "2026-11-26T16:17:16.153859+08:00"
+}

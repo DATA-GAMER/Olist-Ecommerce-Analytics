@@ -1,0 +1,58 @@
+{
+  "application_version": "s14_1.0.2",
+  "phase14b_dataset_version": "s14b_1.0.0",
+  "phase": 14,
+  "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+  "data_modes": ["FROZEN_DEMO", "MYSQL"],
+  "default_data_mode": "FROZEN_DEMO",
+  "upstream_application_version": "s13_1.0.1",
+  "upstream_phase12_release": "s12pub_c384b49a8373302dd2",
+  "catalog": {
+    "tables": 61,
+    "candidate_query_tables": 6,
+    "metrics": 27,
+    "categories": 71,
+    "join_rules": 6
+  },
+  "knowledge_index": {
+    "index_id": "s14kb_98d94a32d2d4c6e6",
+    "documents": 19,
+    "chunks": 475,
+    "embedding_model": "BAAI/bge-m3",
+    "dimensions": 1024,
+    "retrieval_modes": ["bm25", "dense", "blend", "hybrid", "rrf"]
+  },
+  "local_model": {
+    "name": "Qwen2.5-1.5B-Instruct",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "backend": "transformers_local_only",
+    "default_context_length": 2048,
+    "default_max_new_tokens": 256,
+    "no_external_api": true
+  },
+  "ai_api_operations": 13,
+  "evaluation_cases": 180,
+  "specialized_tests": 60,
+  "formal_mysql_ai_sql": "NOT_RUN",
+  "formal_database_fingerprints": "NOT_RUN",
+  "upstream_assets_preserved": true,
+  "generated_artifacts": [
+    "model_manifest.json",
+    "model_benchmark.json",
+    "retrieval_evaluation.json",
+    "deterministic_routing_evaluation.json",
+    "live_api_evaluation.json",
+    "live_api_regression.json",
+    "live_functional_verification.json",
+    "asset_verification.json",
+    "isolated_sql_evaluation.json",
+    "browser_verification.json",
+    "browser_model_verification.json",
+    "model_api_verification.json",
+    "isolated_mysql_verification.json",
+    "isolated_mysql_api_verification.json",
+    "sql_policy_manifest.json",
+    "knowledge_index/manifest.json"
+  ]
+}

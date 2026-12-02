@@ -1,0 +1,6173 @@
+{
+  "schema_basis": "frozen_project_DDL_not_live_introspection",
+  "table_count": 61,
+  "tables": [
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 3488287972,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "product_category_name",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_category_name_english",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/product_category_name_translation.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "category_translation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 2317355235,
+      "fields": [
+        {
+          "description_zh": "订单关联客户记录标识",
+          "name": "customer_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_zip_code_prefix",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_city",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_customers_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "customers"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "category_id"
+      ],
+      "expected_receipt_checksum": 263107098,
+      "fields": [
+        {
+          "description_zh": "品类标识",
+          "name": "category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "category_name_pt",
+          "nullable": true,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "category_name_en",
+          "nullable": true,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "is_unknown",
+          "nullable": false,
+          "type": "BOOLEAN"
+        }
+      ],
+      "grain": "category_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "category_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/04_product_seller_analysis.sql",
+      "source_version": null,
+      "stage": 4,
+      "table": "dim_categories"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "product_id",
+        "category_id"
+      ],
+      "expected_receipt_checksum": 666273511,
+      "fields": [
+        {
+          "description_zh": "商品标识",
+          "name": "product_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "品类标识",
+          "name": "category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "product_name_length",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_description_length",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_photos_qty",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_weight_g",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_length_cm",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_height_cm",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_width_cm",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        }
+      ],
+      "grain": "product_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "product_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/04_product_seller_analysis.sql",
+      "source_version": null,
+      "stage": 4,
+      "table": "dim_products"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "seller_id"
+      ],
+      "expected_receipt_checksum": 2303188194,
+      "fields": [
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_zip_code_prefix",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_city",
+          "nullable": true,
+          "type": "VARCHAR(255)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        }
+      ],
+      "grain": "seller_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "seller_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/04_product_seller_analysis.sql",
+      "source_version": null,
+      "stage": 4,
+      "table": "dim_sellers"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "category_id"
+      ],
+      "expected_receipt_checksum": 2770877738,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "品类标识",
+          "name": "category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "category_label",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "sellers",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "products",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "units",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "top5_share",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "hhi",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "gini",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "effective_sellers",
+          "nullable": true,
+          "type": "DECIMAL(24,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "eligible",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "quadrant",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        }
+      ],
+      "grain": "scope + category_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scope",
+        "category_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/07_seller_operation_analysis.sql",
+      "source_version": null,
+      "stage": 7,
+      "table": "fact_category_competition"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 2175647961,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "last_purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "observation_days",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_lifetime_days",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "order_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "total_gmv",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "total_payment",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "total_freight",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "avg_order_value",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "total_items",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "unique_products",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "unique_categories",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "订单有效评价均值",
+          "name": "avg_review_score",
+          "nullable": true,
+          "type": "DECIMAL(10,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "reviewed_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "avg_delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(14,4)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_delivery_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "recency_days",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "avg_purchase_interval",
+          "nullable": true,
+          "type": "DECIMAL(14,4)"
+        },
+        {
+          "description_zh": null,
+          "name": "is_repeat_customer",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "second_purchase_date",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "first_to_second_days",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "cutoff_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "reference_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "known_gmv_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "known_payment_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "known_freight_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "known_gmv_amount",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "known_payment_amount",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "known_freight_amount",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_observed_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_days_sum",
+          "nullable": true,
+          "type": "DECIMAL(32,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "classifiable_delivery_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "late_delivery_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_score_sum",
+          "nullable": true,
+          "type": "DECIMAL(32,4)"
+        },
+        {
+          "description_zh": null,
+          "name": "low_score_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "unknown_category_items",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        }
+      ],
+      "grain": "customer_unique_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "customer_unique_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/05_rfm_analysis.sql",
+      "source_version": null,
+      "stage": 5,
+      "table": "fact_customer_behavior"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 4043559718,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "action_type",
+          "nullable": false,
+          "type": "VARCHAR(20)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_key",
+          "nullable": false,
+          "type": "VARCHAR(160)"
+        },
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "reference_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "reviewed_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "action_payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "action_type + entity_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "action_type",
+        "entity_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_customer_experience_action"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 2217918699,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "CHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_ts",
+          "nullable": false,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "validation_status",
+          "nullable": false,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "scenario + customer_unique_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scenario",
+        "customer_unique_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_marketing_action"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 742717175,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "下单自然日",
+          "name": "purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "day_sequence",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "previous_purchase_date",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "days_since_first_day",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "days_since_previous_day",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "order_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "priced_orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "day_gmv",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "day_freight",
+          "nullable": true,
+          "type": "DECIMAL(38,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "day_item_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "earliest_order_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "latest_order_time",
+          "nullable": false,
+          "type": "DATETIME"
+        }
+      ],
+      "grain": "customer_unique_id + purchase_date",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "customer_unique_id",
+        "purchase_date"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/06_retention_analysis.sql",
+      "source_version": null,
+      "stage": 6,
+      "table": "fact_customer_purchase_days"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id",
+        "order_id"
+      ],
+      "expected_receipt_checksum": 3328349089,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "下单时间",
+          "name": "purchase_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": "下单自然日",
+          "name": "purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_sequence",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "previous_purchase_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "days_since_first_purchase",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "days_since_previous_purchase",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_gmv",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_freight",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_payment",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_item_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(12,2)"
+        },
+        {
+          "description_zh": "配送逾期标记",
+          "name": "is_late_delivery",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": "订单有效评价均值",
+          "name": "avg_review_score",
+          "nullable": true,
+          "type": "DECIMAL(5,4)"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        }
+      ],
+      "grain": "order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/06_retention_analysis.sql",
+      "source_version": null,
+      "stage": 6,
+      "table": "fact_customer_purchase_events"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 694130800,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "CHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_ts",
+          "nullable": false,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "policy",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "candidate_rank",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "recommended_category",
+          "nullable": false,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "scenario + customer_unique_id + policy + candidate_rank",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scenario",
+        "customer_unique_id",
+        "policy",
+        "candidate_rank"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_recommendation_candidate"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 97351808,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "record_id",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": true,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "horizon_days",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "target",
+          "nullable": true,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model",
+          "nullable": true,
+          "type": "VARCHAR(80)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "record_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_repurchase_budget"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 1032646881,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "CHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "horizon_days",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "target",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "label",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "event_ts",
+          "nullable": true,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "window_end_ts",
+          "nullable": true,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "confirmation_end_ts",
+          "nullable": true,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "freeze_ts",
+          "nullable": true,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "censor_reason",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": null,
+          "name": "metadata",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "scenario + target + horizon_days + customer_unique_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scenario",
+        "target",
+        "horizon_days",
+        "customer_unique_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_repurchase_label"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 951060063,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "record_id",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": true,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "horizon_days",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "target",
+          "nullable": true,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model",
+          "nullable": true,
+          "type": "VARCHAR(80)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "record_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_repurchase_model_metrics"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 1065907279,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "CHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "horizon_days",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "target",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model",
+          "nullable": false,
+          "type": "VARCHAR(80)"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_ts",
+          "nullable": false,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": false,
+          "type": "DOUBLE"
+        },
+        {
+          "description_zh": null,
+          "name": "label",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "scenario + target + horizon_days + model + customer_unique_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scenario",
+        "target",
+        "horizon_days",
+        "model",
+        "customer_unique_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_repurchase_prediction"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 1641177411,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "CHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_ts",
+          "nullable": false,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "segment",
+          "nullable": true,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "scenario + customer_unique_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scenario",
+        "customer_unique_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_repurchase_segmentation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 1325001383,
+      "fields": [
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": false,
+          "type": "CHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_ts",
+          "nullable": true,
+          "type": "DATETIME(6)"
+        },
+        {
+          "description_zh": null,
+          "name": "first_purchase_day",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "eligible",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "exclusion_reason",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": null,
+          "name": "first_gmv",
+          "nullable": true,
+          "type": "DECIMAL(14,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "features",
+          "nullable": false,
+          "type": "JSON"
+        },
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        }
+      ],
+      "grain": "scenario + customer_unique_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scenario",
+        "customer_unique_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/11_customer_repurchase_ml.sql",
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "stage": 11,
+      "table": "fact_customer_repurchase_snapshot"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id",
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 3231597716,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "reference_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": "下单时间",
+          "name": "purchase_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_count",
+          "nullable": false,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "single_seller_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "is_interstate",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "distance_km",
+          "nullable": true,
+          "type": "DECIMAL(14,5)"
+        },
+        {
+          "description_zh": null,
+          "name": "primary_category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "review_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "text_id",
+          "nullable": true,
+          "type": "VARCHAR(48)"
+        },
+        {
+          "description_zh": "客户评分",
+          "name": "review_score",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "legacy_review_score",
+          "nullable": true,
+          "type": "DECIMAL(10,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "last_review_score",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_creation_date",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "review_answer_timestamp",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "reviewed_flag",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "valid_review_flag",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_available_flag",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "multiple_review_flag",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "raw_review_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "eligible_review_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_time_order",
+          "nullable": false,
+          "type": "VARCHAR(20)"
+        },
+        {
+          "description_zh": null,
+          "name": "review_after_delivery_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_review_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "neutral_review_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "positive_review_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_review_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_text_available",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_text_length",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "approval_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "handling_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "shipping_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "fulfillment_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "promised_delivery_days",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "actual_delivery_days",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_delay_days",
+          "nullable": true,
+          "type": "INT"
+        },
+        {
+          "description_zh": null,
+          "name": "late_delivery_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_delay_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delay_band",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "diagnosis",
+          "nullable": true,
+          "type": "VARCHAR(36)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_complete",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": "商品金额，BRL",
+          "name": "item_amount",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": "运费金额，BRL",
+          "name": "freight_amount",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_share",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "item_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "weight_g",
+          "nullable": true,
+          "type": "DECIMAL(20,0)"
+        },
+        {
+          "description_zh": null,
+          "name": "volume_cm3",
+          "nullable": true,
+          "type": "DECIMAL(30,0)"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_method",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "installments",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "prior_purchase_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "prior_confirmed_purchases",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "first_observed_purchase",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        }
+      ],
+      "grain": "analysis_scope + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_customer_review_analysis"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 4235659213,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "dimension",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "group_key",
+          "nullable": false,
+          "type": "VARCHAR(160)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "reviewed_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "details",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "analysis_scope + dimension + group_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "dimension",
+        "group_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_customer_review_dimension"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2360269294,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "reviewed_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "positive_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "mean_score",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "review_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "negative_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "details",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "analysis_scope + purchase_month",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "purchase_month"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_customer_review_monthly"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 1956225917,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_experiment_assignment"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 3065265462,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_experiment_design"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2423680365,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_experiment_simulation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 4175590788,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "action_type",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "action_key",
+          "nullable": false,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": null,
+          "name": "reference_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "action_payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "analysis_scope + action_type + action_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "action_type",
+        "action_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/08_logistics_analysis.sql",
+      "source_version": null,
+      "stage": 8,
+      "table": "fact_logistics_action"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 1041438804,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "diagnosis",
+          "nullable": false,
+          "type": "VARCHAR(36)"
+        },
+        {
+          "description_zh": null,
+          "name": "approval_reference_p90",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "handling_reference_p90",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "shipping_reference_p90",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        }
+      ],
+      "grain": "analysis_scope + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/08_logistics_analysis.sql",
+      "source_version": null,
+      "stage": 8,
+      "table": "fact_logistics_bottleneck"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 3174152232,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "primary_category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "primary_category_label",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "evaluable_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "late_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_rate_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_rate_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "average_freight_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "median_delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "p90_delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_ci_low_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_ci_high_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        }
+      ],
+      "grain": "analysis_scope + primary_category_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "primary_category_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/08_logistics_analysis.sql",
+      "source_version": null,
+      "stage": 8,
+      "table": "fact_logistics_category"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 84084110,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "month_basis",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "month_key",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivered_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "evaluable_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "late_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "late_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_rate",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "median_fulfillment_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "p90_fulfillment_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "mean_approval_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "mean_handling_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "mean_shipping_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "item_amount_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_amount_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "average_freight_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_share",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "observation_status",
+          "nullable": true,
+          "type": "VARCHAR(80)"
+        }
+      ],
+      "grain": "analysis_scope + month_basis + month_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "month_basis",
+        "month_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/08_logistics_analysis.sql",
+      "source_version": null,
+      "stage": 8,
+      "table": "fact_logistics_monthly"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 334983052,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_state",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "evaluable_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "late_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_rate_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_orders",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_rate_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "average_freight_brl",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "median_delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "p90_delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_ci_low_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "late_ci_high_pct",
+          "nullable": true,
+          "type": "DECIMAL(12,6)"
+        }
+      ],
+      "grain": "analysis_scope + seller_state + customer_state",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "seller_state",
+        "customer_state"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/08_logistics_analysis.sql",
+      "source_version": null,
+      "stage": 8,
+      "table": "fact_logistics_route"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 3145792053,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "label_cutoff",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "included",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "exclusion_reason",
+          "nullable": false,
+          "type": "VARCHAR(65)"
+        },
+        {
+          "description_zh": null,
+          "name": "clock_available",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        }
+      ],
+      "grain": "run_id + scenario + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "scenario",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_dataset_split"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2085630959,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_variant",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_name",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "method",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "feature_name",
+          "nullable": false,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": null,
+          "name": "importance",
+          "nullable": true,
+          "type": "DECIMAL(21,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "importance_payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "run_id + scenario + model_variant + model_name + split + method + feature_name",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "scenario",
+        "model_variant",
+        "model_name",
+        "split",
+        "method",
+        "feature_name"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_feature_importance"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 3807412694,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_variant",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_name",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "variant",
+          "nullable": false,
+          "type": "VARCHAR(48)"
+        },
+        {
+          "description_zh": null,
+          "name": "metric_values",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "run_id + scenario + model_variant + model_name + split + variant",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "scenario",
+        "model_variant",
+        "model_name",
+        "split",
+        "variant"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_model_metrics"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 2144420403,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "feature_values",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "run_id + scenario + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "scenario",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_order_features"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 1901154199,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_variant",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "model_name",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "calibration_method",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "threshold",
+          "nullable": false,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "raw_probability",
+          "nullable": false,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": false,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "risk_tier",
+          "nullable": false,
+          "type": "VARCHAR(18)"
+        },
+        {
+          "description_zh": null,
+          "name": "criterion_flag",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        }
+      ],
+      "grain": "run_id + scenario + model_variant + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "scenario",
+        "model_variant",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_order_predictions"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 1913650619,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "strict_member",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "main_member",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "label_state",
+          "nullable": false,
+          "type": "VARCHAR(65)"
+        },
+        {
+          "description_zh": null,
+          "name": "label_observed_at",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "late_delivery_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_delay_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "actual_delivery_days",
+          "nullable": true,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "fulfillment_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        }
+      ],
+      "grain": "run_id + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_order_targets"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 1070648632,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "model_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario",
+          "nullable": false,
+          "type": "CHAR(2)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "split",
+          "nullable": false,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": "预测时点",
+          "name": "prediction_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "model_name",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": false,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "risk_tier",
+          "nullable": false,
+          "type": "VARCHAR(18)"
+        },
+        {
+          "description_zh": null,
+          "name": "action_payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "run_id + scenario + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "run_id",
+        "scenario",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/09_logistics_ml.sql",
+      "source_version": null,
+      "stage": 9,
+      "table": "fact_ml_risk_action"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id",
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 2496463172,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "订单关联客户记录标识",
+          "name": "customer_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_status",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "status_as_of",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "promise_as_of",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "reference_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": "下单自然日",
+          "name": "purchase_date",
+          "nullable": false,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": "下单时间",
+          "name": "purchase_time",
+          "nullable": false,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "approved_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "carrier_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "estimated_delivery_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "approval_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "handling_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "shipping_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "fulfillment_hours",
+          "nullable": true,
+          "type": "DECIMAL(16,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "promised_delivery_days",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "actual_delivery_days",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_delay_days",
+          "nullable": true,
+          "type": "INT"
+        },
+        {
+          "description_zh": null,
+          "name": "late_delivery_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "severe_delay_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delay_band",
+          "nullable": true,
+          "type": "VARCHAR(30)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_complete",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": "商品金额，BRL",
+          "name": "item_amount",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": "运费金额，BRL",
+          "name": "freight_amount",
+          "nullable": true,
+          "type": "DECIMAL(16,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_share",
+          "nullable": true,
+          "type": "DECIMAL(12,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "item_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "category_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "is_single_seller",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "is_multi_seller",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "single_seller_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "primary_category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "primary_category_label",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "weight_g",
+          "nullable": true,
+          "type": "DECIMAL(20,0)"
+        },
+        {
+          "description_zh": null,
+          "name": "volume_cm3",
+          "nullable": true,
+          "type": "DECIMAL(30,0)"
+        },
+        {
+          "description_zh": null,
+          "name": "max_item_edge_cm",
+          "nullable": true,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "dimensions_complete",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_city",
+          "nullable": true,
+          "type": "VARCHAR(255)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_zip_code_prefix",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_zip_code_prefix",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "is_interstate",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "distance_km",
+          "nullable": true,
+          "type": "DECIMAL(14,5)"
+        },
+        {
+          "description_zh": null,
+          "name": "geo_complete",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": "客户评分",
+          "name": "review_score",
+          "nullable": true,
+          "type": "DECIMAL(10,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "review_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "review_latest_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "reviewed_flag",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "low_review_flag",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        }
+      ],
+      "grain": "analysis_scope + order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "analysis_scope",
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/08_logistics_analysis.sql",
+      "source_version": null,
+      "stage": 8,
+      "table": "fact_order_fulfillment"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id",
+        "product_id",
+        "seller_id",
+        "category_id",
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 3052285968,
+      "fields": [
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_item_id",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": "商品标识",
+          "name": "product_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "品类标识",
+          "name": "category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_status",
+          "nullable": true,
+          "type": "VARCHAR(30)"
+        },
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "下单自然日",
+          "name": "purchase_date",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "order_year_month",
+          "nullable": true,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "shipping_limit_date",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "price",
+          "nullable": true,
+          "type": "DECIMAL(18,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_value",
+          "nullable": true,
+          "type": "DECIMAL(18,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "price_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "shipping_limit_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        }
+      ],
+      "grain": "order_id + order_item_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "order_id",
+        "order_item_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/04_product_seller_analysis.sql",
+      "source_version": null,
+      "stage": 4,
+      "table": "fact_order_items"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id",
+        "customer_unique_id"
+      ],
+      "expected_receipt_checksum": 2820639731,
+      "fields": [
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "订单关联客户记录标识",
+          "name": "customer_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "跨订单稳定客户标识",
+          "name": "customer_unique_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_status",
+          "nullable": true,
+          "type": "VARCHAR(30)"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_city",
+          "nullable": true,
+          "type": "VARCHAR(255)"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": "下单时间",
+          "name": "purchase_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "approved_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "carrier_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "estimated_delivery_time",
+          "nullable": true,
+          "type": "DATETIME"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_time_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "approved_time_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "carrier_time_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_time_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "estimated_delivery_time_quality",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "item_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "product_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "商品金额，BRL",
+          "name": "item_amount",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": "运费金额，BRL",
+          "name": "freight_amount",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_amount",
+          "nullable": true,
+          "type": "DECIMAL(29,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "支付金额，BRL",
+          "name": "payment_amount",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "review_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "valid_review_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "订单有效评价均值",
+          "name": "avg_review_score",
+          "nullable": true,
+          "type": "DECIMAL(5,4)"
+        },
+        {
+          "description_zh": null,
+          "name": "has_items",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "has_payment",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "has_review",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "is_delivered",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "is_canceled",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": "下单自然日",
+          "name": "purchase_date",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_year",
+          "nullable": true,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": true,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "order_year_month",
+          "nullable": true,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "delivery_days",
+          "nullable": true,
+          "type": "DECIMAL(12,2)"
+        },
+        {
+          "description_zh": "配送逾期标记",
+          "name": "is_late_delivery",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "amount_difference",
+          "nullable": true,
+          "type": "DECIMAL(30,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "amount_check_status",
+          "nullable": false,
+          "type": "VARCHAR(20)"
+        },
+        {
+          "description_zh": null,
+          "name": "price_missing_rows",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "price_invalid_rows",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_missing_rows",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_invalid_rows",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_missing_rows",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_invalid_rows",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        }
+      ],
+      "grain": "order_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "order_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/03_business_analysis.sql",
+      "source_version": null,
+      "stage": 3,
+      "table": "fact_orders"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 1927269588,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "text_id",
+          "nullable": false,
+          "type": "VARCHAR(48)"
+        },
+        {
+          "description_zh": null,
+          "name": "complaint_label",
+          "nullable": false,
+          "type": "VARCHAR(50)"
+        },
+        {
+          "description_zh": null,
+          "name": "label_source",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "validation_status",
+          "nullable": false,
+          "type": "VARCHAR(35)"
+        },
+        {
+          "description_zh": null,
+          "name": "evidence",
+          "nullable": true,
+          "type": "CHAR(64)"
+        }
+      ],
+      "grain": "text_id + complaint_label + label_source",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "text_id",
+        "complaint_label",
+        "label_source"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_review_complaint_bridge"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 657298384,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "text_id",
+          "nullable": false,
+          "type": "VARCHAR(48)"
+        },
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "review_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "clean_text_length",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "usable_text",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "complaint_count",
+          "nullable": false,
+          "type": "INT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "text_fingerprint",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "validation_status",
+          "nullable": false,
+          "type": "VARCHAR(35)"
+        }
+      ],
+      "grain": "text_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "text_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_review_text_analysis"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 3259046777,
+      "fields": [
+        {
+          "description_zh": "发布或研究批次",
+          "name": "run_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "source_method",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "topic_id",
+          "nullable": false,
+          "type": "VARCHAR(24)"
+        },
+        {
+          "description_zh": null,
+          "name": "analysis_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "topic_label",
+          "nullable": false,
+          "type": "VARCHAR(200)"
+        },
+        {
+          "description_zh": null,
+          "name": "validation_status",
+          "nullable": false,
+          "type": "VARCHAR(35)"
+        },
+        {
+          "description_zh": null,
+          "name": "topic_payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "source_method + topic_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "source_method",
+        "topic_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/10_customer_experience.sql",
+      "source_version": null,
+      "stage": 10,
+      "table": "fact_review_topic"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "seller_id",
+        "category_id"
+      ],
+      "expected_receipt_checksum": 516017497,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": "品类标识",
+          "name": "category_id",
+          "nullable": false,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "products",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "units",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "within_seller_share",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_90_gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "prior_90_gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_category_share",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "prior_category_share",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        }
+      ],
+      "grain": "scope + seller_id + category_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scope",
+        "seller_id",
+        "category_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/07_seller_operation_analysis.sql",
+      "source_version": null,
+      "stage": 7,
+      "table": "fact_seller_category"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2664548221,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "cohort_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "month_offset",
+          "nullable": false,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "observation_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "coverage_status",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "cohort_sellers",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "active_sellers",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "active_rate_pct",
+          "nullable": true,
+          "type": "DECIMAL(16,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "complete_observation",
+          "nullable": false,
+          "type": "BOOLEAN"
+        }
+      ],
+      "grain": "scope + cohort_month + month_offset",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scope",
+        "cohort_month",
+        "month_offset"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/07_seller_operation_analysis.sql",
+      "source_version": null,
+      "stage": 7,
+      "table": "fact_seller_cohort"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "seller_id"
+      ],
+      "expected_receipt_checksum": 865347464,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "purchase_month",
+          "nullable": false,
+          "type": "CHAR(7)"
+        },
+        {
+          "description_zh": null,
+          "name": "coverage_status",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "prior_coverage_status",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "prior_gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "order_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "buyer_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "item_count",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "unique_products",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "unique_categories",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "active_seller",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "activity_state",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "comparison_eligible",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_mom_pct",
+          "nullable": true,
+          "type": "DECIMAL(28,8)"
+        }
+      ],
+      "grain": "scope + seller_id + purchase_month",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scope",
+        "seller_id",
+        "purchase_month"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/07_seller_operation_analysis.sql",
+      "source_version": null,
+      "stage": 7,
+      "table": "fact_seller_monthly"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "seller_id"
+      ],
+      "expected_receipt_checksum": 3044621294,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_city",
+          "nullable": true,
+          "type": "VARCHAR(255)"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "customers",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "units",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "products",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "categories",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "first_date",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "last_date",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "description_zh": null,
+          "name": "recency_days",
+          "nullable": true,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "active_months",
+          "nullable": false,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_30_gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_60_gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_90_gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_30_orders",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_60_orders",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "recent_90_orders",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_states",
+          "nullable": false,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "customer_cities",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "avg_order_gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "avg_unit_gmv_brl",
+          "nullable": true,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "main_category_id",
+          "nullable": true,
+          "type": "VARCHAR(100)"
+        },
+        {
+          "description_zh": null,
+          "name": "main_category_share",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "category_hhi",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "category_entropy",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "main_customer_state",
+          "nullable": true,
+          "type": "VARCHAR(16)"
+        },
+        {
+          "description_zh": null,
+          "name": "market_hhi",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        },
+        {
+          "description_zh": null,
+          "name": "share_multi_orders",
+          "nullable": true,
+          "type": "DECIMAL(16,10)"
+        }
+      ],
+      "grain": "scope + seller_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scope",
+        "seller_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/07_seller_operation_analysis.sql",
+      "source_version": null,
+      "stage": 7,
+      "table": "fact_seller_operation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "seller_id"
+      ],
+      "expected_receipt_checksum": 2679132424,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": false,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "segment_code",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "segment_label",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "priority",
+          "nullable": false,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "quality_code",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "quality_label",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "quality_source_scope",
+          "nullable": false,
+          "type": "VARCHAR(12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quality_eligible",
+          "nullable": false,
+          "type": "BOOLEAN"
+        },
+        {
+          "description_zh": null,
+          "name": "gmv_brl",
+          "nullable": false,
+          "type": "DECIMAL(28,2)"
+        },
+        {
+          "description_zh": null,
+          "name": "orders",
+          "nullable": false,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "observation_days",
+          "nullable": true,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "recency_days",
+          "nullable": true,
+          "type": "SMALLINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "growth_90_pct",
+          "nullable": true,
+          "type": "DECIMAL(28,8)"
+        },
+        {
+          "description_zh": null,
+          "name": "action",
+          "nullable": true,
+          "type": "VARCHAR(400)"
+        }
+      ],
+      "grain": "scope + seller_id",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "scope",
+        "seller_id"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/07_seller_operation_analysis.sql",
+      "source_version": null,
+      "stage": 7,
+      "table": "fact_seller_segmentation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 1432516486,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_assumption"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2208023442,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_candidate"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 3614362296,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_governance"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 1168529819,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_priority"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 1601622509,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_resource_allocation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2113699201,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_scenario_result"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 2597380964,
+      "fields": [
+        {
+          "description_zh": "决策记录粒度 SHA-256",
+          "name": "record_key",
+          "nullable": false,
+          "type": "CHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "decision_version",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "证据性质",
+          "name": "data_nature",
+          "nullable": false,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": "业务准入状态",
+          "name": "business_status",
+          "nullable": false,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": "业务执行许可，冻结结果为 0",
+          "name": "execution_allowed",
+          "nullable": false,
+          "type": "TINYINT UNSIGNED"
+        },
+        {
+          "description_zh": null,
+          "name": "business_domain",
+          "nullable": true,
+          "type": "VARCHAR(40)"
+        },
+        {
+          "description_zh": null,
+          "name": "strategy_id",
+          "nullable": true,
+          "type": "VARCHAR(45)"
+        },
+        {
+          "description_zh": null,
+          "name": "scenario_id",
+          "nullable": true,
+          "type": "VARCHAR(64)"
+        },
+        {
+          "description_zh": null,
+          "name": "experiment_id",
+          "nullable": true,
+          "type": "VARCHAR(32)"
+        },
+        {
+          "description_zh": null,
+          "name": "entity_id",
+          "nullable": true,
+          "type": "VARCHAR(128)"
+        },
+        {
+          "description_zh": "预算，BRL",
+          "name": "budget_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "cost_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "net_benefit_brl",
+          "nullable": true,
+          "type": "DECIMAL(20,6)"
+        },
+        {
+          "description_zh": null,
+          "name": "probability",
+          "nullable": true,
+          "type": "DECIMAL(18,12)"
+        },
+        {
+          "description_zh": null,
+          "name": "quantity",
+          "nullable": true,
+          "type": "BIGINT UNSIGNED"
+        },
+        {
+          "description_zh": "上游来源版本",
+          "name": "source_version",
+          "nullable": true,
+          "type": "VARCHAR(96)"
+        },
+        {
+          "description_zh": "按来源粒度扩展的冻结字段",
+          "name": "payload",
+          "nullable": false,
+          "type": "JSON"
+        }
+      ],
+      "grain": "record_key",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [
+        "record_key"
+      ],
+      "reference_cutoff": "2018-07-31",
+      "source": "sql/12_business_strategy.sql",
+      "source_version": "s12pub_c384b49a8373302dd2",
+      "stage": 12,
+      "table": "fact_strategy_sensitivity"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [],
+      "expected_receipt_checksum": 1229700248,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "geolocation_zip_code_prefix",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "geolocation_lat",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "geolocation_lng",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "geolocation_city",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "geolocation_state",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_geolocation_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "geolocation"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id",
+        "product_id",
+        "seller_id"
+      ],
+      "expected_receipt_checksum": 2058807150,
+      "fields": [
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_item_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": "商品标识",
+          "name": "product_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "shipping_limit_date",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "price",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "freight_value",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_order_items_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "order_items"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 3210403026,
+      "fields": [
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_sequential",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_type",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_installments",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "payment_value",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_order_payments_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "order_payments"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 1864777725,
+      "fields": [
+        {
+          "description_zh": null,
+          "name": "review_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": "客户评分",
+          "name": "review_score",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "review_comment_title",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "review_comment_message",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "review_creation_date",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "review_answer_timestamp",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_order_reviews_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "order_reviews"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "order_id"
+      ],
+      "expected_receipt_checksum": 1127600582,
+      "fields": [
+        {
+          "description_zh": "订单标识",
+          "name": "order_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": "订单关联客户记录标识",
+          "name": "customer_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_status",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_purchase_timestamp",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_approved_at",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_delivered_carrier_date",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_delivered_customer_date",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "order_estimated_delivery_date",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_orders_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "orders"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "product_id"
+      ],
+      "expected_receipt_checksum": 1097365786,
+      "fields": [
+        {
+          "description_zh": "商品标识",
+          "name": "product_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_category_name",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_name_lenght",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_description_lenght",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_photos_qty",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_weight_g",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_length_cm",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_height_cm",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "product_width_cm",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_products_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "products"
+    },
+    {
+      "allowed_usage": "predefined read-only repository or diagnostic metadata",
+      "business_join_keys": [
+        "seller_id"
+      ],
+      "expected_receipt_checksum": 1931859084,
+      "fields": [
+        {
+          "description_zh": "商家标识",
+          "name": "seller_id",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_zip_code_prefix",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_city",
+          "nullable": true,
+          "type": "TEXT"
+        },
+        {
+          "description_zh": null,
+          "name": "seller_state",
+          "nullable": true,
+          "type": "TEXT"
+        }
+      ],
+      "grain": "原始源文件行",
+      "metadata_basis": "frozen DDL or raw import contract",
+      "primary_key": [],
+      "reference_cutoff": "2018-07-31",
+      "source": "data/raw/olist_sellers_dataset.csv",
+      "source_version": null,
+      "stage": 2,
+      "table": "sellers"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "decision_version": "s12_bc2deec68b1ee1f9f4",
+  "evidence": [
+    {
+      "assumption_file": "artifacts/business_strategy/config_snapshot.yaml",
+      "business_domain": "marketing",
+      "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+      "constraints": "source maturity, resource capacity, mutual exclusion and no automatic execution",
+      "decision_question": "按预算选择客户策略",
+      "decision_version": "s12_bc2deec68b1ee1f9f4",
+      "execution_allowed": false,
+      "formula": "增量贡献减触达、券、复核及服务成本",
+      "inputs": {
+        "path": "data/output/business_strategy/observed/assets.csv",
+        "rows": 28
+      },
+      "report": "reports/12_business_strategy_report.md",
+      "results": {
+        "allocation_summary": {
+          "path": "data/output/business_strategy/optimization/allocation_summary.csv",
+          "rows": 78
+        },
+        "scenario_results": {
+          "path": "data/output/business_strategy/scenarios/scenario_results.csv",
+          "rows": 1133
+        }
+      },
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "uncertainty": "historical exposures and assumption simulations have separate evidence categories"
+    },
+    {
+      "assumption_file": "artifacts/business_strategy/config_snapshot.yaml",
+      "business_domain": "logistics",
+      "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+      "constraints": "source maturity, resource capacity, mutual exclusion and no automatic execution",
+      "decision_question": "复核历史配送风险及承诺策略",
+      "decision_version": "s12_bc2deec68b1ee1f9f4",
+      "execution_allowed": false,
+      "formula": "共同订单自然日期限比较",
+      "inputs": {
+        "path": "data/output/business_strategy/observed/assets.csv",
+        "rows": 28
+      },
+      "report": "reports/12_business_strategy_report.md",
+      "results": {
+        "logistics_routes": {
+          "path": "data/output/business_strategy/observed/logistics_routes.csv",
+          "rows": 8
+        },
+        "promise_performance": {
+          "path": "data/output/business_strategy/observed/promise_performance.csv",
+          "rows": 183
+        }
+      },
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "uncertainty": "historical exposures and assumption simulations have separate evidence categories"
+    },
+    {
+      "assumption_file": "artifacts/business_strategy/config_snapshot.yaml",
+      "business_domain": "seller",
+      "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+      "constraints": "source maturity, resource capacity, mutual exclusion and no automatic execution",
+      "decision_question": "识别需核验的经营与供给风险",
+      "decision_version": "s12_bc2deec68b1ee1f9f4",
+      "execution_allowed": false,
+      "formula": "按冻结秩及预设权重计算",
+      "inputs": {
+        "path": "data/output/business_strategy/observed/assets.csv",
+        "rows": 28
+      },
+      "report": "reports/12_business_strategy_report.md",
+      "results": {
+        "seller_priority": {
+          "path": "data/output/business_strategy/observed/seller_priority.csv",
+          "rows": 3095
+        },
+        "seller_stability": {
+          "path": "data/output/business_strategy/observed/seller_stability.csv",
+          "rows": 6
+        }
+      },
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "uncertainty": "historical exposures and assumption simulations have separate evidence categories"
+    },
+    {
+      "assumption_file": "artifacts/business_strategy/config_snapshot.yaml",
+      "business_domain": "experience",
+      "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+      "constraints": "source maturity, resource capacity, mutual exclusion and no automatic execution",
+      "decision_question": "筛选体验人工复核事项",
+      "decision_version": "s12_bc2deec68b1ee1f9f4",
+      "execution_allowed": false,
+      "formula": "用可观测评分和独立候选规则",
+      "inputs": {
+        "path": "data/output/business_strategy/observed/assets.csv",
+        "rows": 28
+      },
+      "report": "reports/12_business_strategy_report.md",
+      "results": {
+        "experience_priority": {
+          "path": "data/output/business_strategy/observed/experience_priority.csv",
+          "rows": 28
+        },
+        "experiment_design": {
+          "path": "data/output/business_strategy/experiments/experiment_design.csv",
+          "rows": 2160
+        }
+      },
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "uncertainty": "historical exposures and assumption simulations have separate evidence categories"
+    },
+    {
+      "assumption_file": "artifacts/business_strategy/config_snapshot.yaml",
+      "business_domain": "experiments",
+      "business_status": "OFFLINE_DECISION_SUPPORT_ONLY",
+      "constraints": "source maturity, resource capacity, mutual exclusion and no automatic execution",
+      "decision_question": "用随机试验验证真实增量",
+      "decision_version": "s12_bc2deec68b1ee1f9f4",
+      "execution_allowed": false,
+      "formula": "多重校正和基于随机化单位的 ITT",
+      "inputs": {
+        "path": "data/output/business_strategy/observed/assets.csv",
+        "rows": 28
+      },
+      "report": "reports/12_business_strategy_report.md",
+      "results": {
+        "experiment_design": {
+          "path": "data/output/business_strategy/experiments/experiment_design.csv",
+          "rows": 2160
+        },
+        "experiment_simulation": {
+          "path": "data/output/business_strategy/simulation/experiment_simulation.csv",
+          "rows": 18
+        }
+      },
+      "source_version": "s11pub_38c4426e7ff0e061a3",
+      "uncertainty": "historical exposures and assumption simulations have separate evidence categories"
+    }
+  ]
+}

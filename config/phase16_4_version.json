@@ -1,0 +1,13 @@
+{
+  "phase": "16.4",
+  "historical_project_version": "v1.0.0",
+  "historical_bi_application_version": "s13_1.0.1",
+  "historical_ai_application_version": "s14_1.0.2",
+  "frozen_research_data_version": "s13_1.0.1",
+  "current_fix_ai_application_version": "s14_1.0.3",
+  "release_candidate": "v1.0.1-rc1",
+  "full_research_distribution": "FULL_RESEARCH_PRIVATE",
+  "public_demo_distribution": "PUBLIC_DEMO_SYNTHETIC",
+  "public_demo_asset_version": "v1.0.1-rc1-public-demo",
+  "versioning_note": "历史版本与冻结哈希保留不变；本阶段在独立副本中登记新的发布候选，不覆盖 v1.0.0 或 s14_1.0.2 的历史验收记录。"
+}

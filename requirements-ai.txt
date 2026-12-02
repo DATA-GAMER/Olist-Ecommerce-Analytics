@@ -1,0 +1,2 @@
+# Add this package to the Phase 13 project-local dependency directory.
+sqlglot==30.27.0

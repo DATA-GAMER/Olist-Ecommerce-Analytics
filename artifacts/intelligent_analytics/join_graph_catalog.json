@@ -1,0 +1,62 @@
+[
+  {
+    "left": "fact_order_items",
+    "right": "fact_orders",
+    "keys": [
+      "order_id"
+    ],
+    "cardinality": "many_to_one",
+    "allowed": true,
+    "constraint": "商品粒度关联订单属性可保留商品金额。汇总订单金额前把明细聚合到订单粒度。"
+  },
+  {
+    "left": "fact_order_items",
+    "right": "dim_products",
+    "keys": [
+      "product_id"
+    ],
+    "cardinality": "many_to_one",
+    "allowed": true,
+    "constraint": "商品主键唯一，未知品类需保留。"
+  },
+  {
+    "left": "fact_order_items",
+    "right": "dim_sellers",
+    "keys": [
+      "seller_id"
+    ],
+    "cardinality": "many_to_one",
+    "allowed": true,
+    "constraint": "商家主键唯一，多商家订单的订单量需要去重。"
+  },
+  {
+    "left": "fact_order_items",
+    "right": "dim_categories",
+    "keys": [
+      "category_id"
+    ],
+    "cardinality": "many_to_one",
+    "allowed": true,
+    "constraint": "冻结品类维度须使用 category_id。"
+  },
+  {
+    "left": "fact_orders",
+    "right": "order_payments",
+    "keys": [
+      "order_id"
+    ],
+    "cardinality": "one_to_many",
+    "allowed": false,
+    "constraint": "支付和订单明细不可直接连接。汇总支付须先按订单聚合，优先使用指标 API。"
+  },
+  {
+    "left": "fact_orders",
+    "right": "fact_customer_behavior",
+    "keys": [
+      "customer_unique_id"
+    ],
+    "cardinality": "many_to_one",
+    "allowed": false,
+    "constraint": "客户快照观察窗与订单窗不可混用，使用已验证的分群工具。"
+  }
+]

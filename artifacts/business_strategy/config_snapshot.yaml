@@ -1,0 +1,415 @@
+project:
+  phase: 12
+  random_seed: 42
+  currency: BRL
+  execution_allowed: false
+source:
+  phase11_research_version: s11_997203216531794a1a
+  phase11_release_version: s11pub_38c4426e7ff0e061a3
+governance:
+  auto_marketing: false
+  auto_logistics_intervention: false
+  auto_seller_intervention: false
+operations:
+  handling_reduction_fraction: 0.10
+  shipping_reduction_fraction: 0.08
+  handling_cost_per_order_brl: 0.40
+  shipping_cost_per_order_brl: 0.60
+  assumed_delay_day_value_brl: 4.0
+  assumed_supply_reallocation_fraction: 0.10
+  assumed_review_case_cost_brl: 0.80
+  assumed_negative_case_value_brl: 12.0
+  assumed_negative_case_abs_reduction: 0.04
+  route_category_review_cap: 50
+  seller_support_cost_brl: 80.0
+  seller_support_margin: 0.15
+  seller_support_gmv_changes:
+    OPS_S02: 0.005
+    OPS_S03: 0.020
+    OPS_S04: 0.040
+marketing:
+  contact_cost: 0.2
+  coupon_value: 5.0
+  coupon_redemption_rate: 0.2
+  coupon_platform_share: 0.6
+  incremental_repurchase_rate: 0.012
+  incremental_order_value: 150.0
+  contribution_margin_rate: 0.15
+  incremental_service_cost: 1.0
+  review_cost: 0.15
+  daily_contact_capacity: 125
+  review_capacity: 300
+  planning_days: 14
+  max_contact_frequency: 1
+  minimum_segment_baseline_n: 500
+  budgets:
+  - 100
+  - 500
+  - 1000
+  - 5000
+  - 10000
+  - 50000
+  incremental_repurchase_rates:
+  - -0.005
+  - 0
+  - 0.0025
+  - 0.005
+  - 0.01
+  - 0.02
+  - 0.03
+  coupon_new_redemption_rate: 0.25
+  coupon_redemption_input: conditional_by_purchase_origin
+  effects:
+    M01: 0.65
+    M02: 0.9
+    M03: 0.95
+    M04: 1.05
+    M05: 1.1
+    M06: 1.1
+    M07: 1.25
+    M08: 1.45
+  review_strategies:
+  - M05
+  - M06
+  - M08
+  coupon_strategies:
+  - M08
+  strategy_fraction_limit:
+    M08: 0.4
+  scenarios:
+    S00:
+      name: 零效果
+      delta: 0.0
+    S01:
+      name: 负效果
+      delta: -0.003
+    S02:
+      name: 保守
+      delta: 0.005
+    S03:
+      name: 基准
+    S04:
+      name: 乐观
+      delta: 0.022
+    S05:
+      name: 高触达成本
+      contact_multiplier: 2.5
+    S06:
+      name: 低贡献率
+      margin: 0.06
+    S07:
+      name: 优惠券高成本
+      coupon_multiplier: 2.0
+      redemption_multiplier: 2.5
+    S08:
+      name: 人工复核受限
+      review_capacity: 35
+    S09:
+      name: 预算缩减
+      budget_multiplier: 0.4
+    S10:
+      name: 联合不利
+      delta: -0.004
+      contact_multiplier: 2.0
+      margin: 0.06
+      coupon_multiplier: 2.0
+      review_capacity: 35
+      budget_multiplier: 0.4
+  sensitivity:
+    contact_cost:
+    - 0.1
+    - 0.2
+    - 0.5
+    - 1.0
+    - 2.0
+    contribution_margin_rate:
+    - 0.05
+    - 0.1
+    - 0.15
+    - 0.2
+    - 0.3
+    coupon_value:
+    - 0
+    - 5
+    - 10
+    - 20
+    - 30
+    coupon_redemption_rate:
+    - 0.0
+    - 0.1
+    - 0.2
+    - 0.5
+    - 0.85
+    incremental_order_value:
+    - 75
+    - 100
+    - 150
+    - 200
+    - 250
+    incremental_service_cost:
+    - 0
+    - 1
+    - 2
+    - 5
+  monte_carlo:
+    repetitions: 3000
+    delta:
+    - -0.005
+    - 0.008
+    - 0.03
+    contact_cost:
+    - 0.1
+    - 0.2
+    - 1.0
+    contribution_margin_rate:
+    - 0.05
+    - 0.15
+    - 0.3
+    incremental_order_value:
+    - 75
+    - 150
+    - 250
+    coupon_redemption_rate:
+    - 0.05
+    - 0.2
+    - 0.6
+optimization:
+  allow_no_action: true
+  enforce_customer_deduplication: true
+  solver: scipy_milp_highs
+  time_limit_seconds: 25
+  reference_budget: 500
+  random_repetitions: 20
+  robust_scenarios:
+  - S00
+  - S01
+  - S02
+  - S03
+  - S04
+  - S05
+  - S06
+  - S07
+  - S08
+  - S09
+  - S10
+  frontier_fraction:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  cross_budgets:
+  - 100
+  - 500
+  - 1000
+  - 5000
+  cross_profiles:
+  - balanced
+  - marketing
+  - logistics
+  - seller
+  - experience
+  - only_marketing
+  - only_logistics
+  - only_seller
+  - only_experience
+  ops_hours: 60
+  service_hours: 48
+  experiment_capacity: 1500
+  domain_resources:
+    logistics:
+      cost_brl: 1.5
+      review_units: 1
+      ops_hours: 0.1
+      service_hours: 0.05
+      experiment_units: 1
+    seller:
+      cost_brl: 25
+      review_units: 1
+      ops_hours: 1
+      service_hours: 0.15
+      experiment_units: 1
+    experience:
+      cost_brl: 2
+      review_units: 1
+      ops_hours: 0.05
+      service_hours: 0.25
+      experiment_units: 1
+experiment:
+  alpha: 0.05
+  powers:
+  - 0.8
+  - 0.9
+  allocation_ratios:
+  - 1.0
+  - 0.67
+  attritions:
+  - 0.0
+  - 0.1
+  - 0.2
+  simulation_repetitions: 2000
+  data_nature: SIMULATED_NOT_OBSERVED
+  block_size: 24
+  max_daily_recruits:
+    A: 500
+    B: 300
+    C: 30
+    D: 12
+  enrollment_days:
+    A: 90
+    B: 90
+    C: 90
+    D: 120
+  trial_budget_brl:
+    A: 10000
+    B: 10000
+    C: 15000
+    D: 50000
+  arm_costs_brl:
+    A:
+    - 0.05
+    - 0.25
+    - 0.35
+    B:
+    - 0.045
+    - 0.045
+    - 0.045
+    C:
+    - 0.2
+    - 0.6
+    - 6.0
+    D:
+    - 8
+    - 25
+    - 75
+  analysis_alpha: 0.05
+  mde:
+    A:
+    - 0.001
+    - 0.0025
+    - 0.005
+    B:
+    - 0.001
+    - 0.0025
+    - 0.005
+    C:
+    - 0.01
+    - 0.02
+    - 0.04
+    D:
+    - 0.005
+    - 0.01
+    - 0.02
+  planned_mde:
+    A: 0.005
+    B: 0.0025
+    C: 0.02
+    D: 0.01
+  seller_cluster_orders: 25
+  seller_cluster_icc:
+  - 0.0
+  - 0.01
+  - 0.05
+  - 0.1
+  seller_cluster_cv:
+  - 0.0
+  - 0.5
+  - 1.0
+  seller_planned_icc: 0.05
+  seller_planned_cv: 0.5
+  seller_min_clusters_per_arm: 20
+  policy_contact_share: 0.1
+  bootstrap_repetitions: 500
+  simulation_order_value_brl: 150
+  simulation_margin: 0.15
+  simulation_replicate_specs:
+  - id: customer_null
+    source: A
+    effects:
+    - 0.0
+    - 0.0
+    units_per_arm: 2600
+    missing_probability: 0.0
+    compliance: 1.0
+    icc: 0.0
+    cost_brl: 0.2
+  - id: customer_small
+    source: A
+    effects:
+    - 0.001
+    - 0.0025
+    units_per_arm: 5000
+    missing_probability: 0.05
+    compliance: 1.0
+    icc: 0.0
+    cost_brl: 0.2
+  - id: customer_planned
+    source: A
+    effects:
+    - 0.0
+    - 0.005
+    units_per_arm: null
+    missing_probability: 0.1
+    compliance: 1.0
+    icc: 0.0
+    cost_brl: 0.2
+  - id: customer_policy_equal_quota
+    source: B
+    effects:
+    - 0.001
+    - 0.0025
+    units_per_arm: 2400
+    missing_probability: 0.05
+    compliance: 0.9
+    icc: 0.0
+    cost_brl: 0.045
+  - id: customer_large
+    source: A
+    effects:
+    - 0.005
+    - 0.012
+    units_per_arm: 7200
+    missing_probability: 0.0
+    compliance: 1.0
+    icc: 0.0
+    cost_brl: 0.3
+  - id: customer_harm
+    source: A
+    effects:
+    - -0.003
+    - -0.005
+    units_per_arm: 3500
+    missing_probability: 0.1
+    compliance: 0.65
+    icc: 0.0
+    cost_brl: 0.7
+  - id: logistics_noncompliance
+    source: C
+    effects:
+    - -0.01
+    - -0.025
+    units_per_arm: 2200
+    missing_probability: 0.12
+    compliance: 0.75
+    icc: 0.0
+    cost_brl: 1.2
+  - id: seller_icc_low
+    source: D
+    effects:
+    - 0.0
+    - 0.0
+    units_per_arm: 110
+    missing_probability: 0.01
+    compliance: 1.0
+    icc: 0.01
+    cost_brl: 15.0
+  - id: seller_icc_high
+    source: D
+    effects:
+    - -0.01
+    - -0.025
+    units_per_arm: 140
+    missing_probability: 0.03
+    compliance: 0.8
+    icc: 0.1
+    cost_brl: 40.0

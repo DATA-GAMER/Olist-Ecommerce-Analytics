@@ -1,0 +1,1627 @@
+{
+  "components": {
+    "schemas": {
+      "Analysis": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "default": 0.05,
+            "maximum": 0.25,
+            "minimum": 0.0001,
+            "title": "Alpha",
+            "type": "number"
+          },
+          "assignments": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Assignment"
+                },
+                "maxItems": 2000,
+                "minItems": 3,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignments"
+          },
+          "bootstrap_repetitions": {
+            "default": 150,
+            "maximum": 350.0,
+            "minimum": 50.0,
+            "title": "Bootstrap Repetitions",
+            "type": "integer"
+          },
+          "experiment_id": {
+            "default": "A",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Experiment Id",
+            "type": "string"
+          },
+          "outcomes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Outcome"
+                },
+                "maxItems": 6000,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcomes"
+          },
+          "pre_treatment_covariate": {
+            "anyOf": [
+              {
+                "enum": [
+                  "baseline_gmv",
+                  "baseline_volume",
+                  "baseline_risk"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Treatment Covariate"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "title": "Analysis",
+        "type": "object"
+      },
+      "Assignment": {
+        "additionalProperties": false,
+        "properties": {
+          "assignment_group": {
+            "pattern": "^[A-D][0-2]$",
+            "title": "Assignment Group",
+            "type": "string"
+          },
+          "baseline_gmv": {
+            "anyOf": [
+              {
+                "maximum": 100000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Gmv"
+          },
+          "baseline_risk": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Risk"
+          },
+          "baseline_volume": {
+            "anyOf": [
+              {
+                "maximum": 1000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Volume"
+          },
+          "unit_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Unit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit_id",
+          "assignment_group"
+        ],
+        "title": "Assignment",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Optimization": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_no_action": {
+            "default": true,
+            "title": "Allow No Action",
+            "type": "boolean"
+          },
+          "budget": {
+            "default": 1000,
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Budget",
+            "type": "number"
+          },
+          "daily_contact_capacity": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Contact Capacity"
+          },
+          "method": {
+            "default": "milp_base",
+            "enum": [
+              "no_action",
+              "random",
+              "uniform",
+              "gmv",
+              "rule",
+              "milp_base",
+              "milp_conservative",
+              "milp_robust"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "min_contacts": {
+            "default": 0,
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Min Contacts",
+            "type": "integer"
+          },
+          "review_capacity": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Capacity"
+          },
+          "scenario": {
+            "default": "S03",
+            "enum": [
+              "S00",
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05",
+              "S06",
+              "S07",
+              "S08",
+              "S09",
+              "S10"
+            ],
+            "title": "Scenario",
+            "type": "string"
+          },
+          "segments": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 48,
+                  "type": "string"
+                },
+                "maxItems": 10,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segments"
+          },
+          "strategies": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "M01",
+                    "M02",
+                    "M03",
+                    "M04",
+                    "M05",
+                    "M06",
+                    "M07",
+                    "M08"
+                  ],
+                  "type": "string"
+                },
+                "maxItems": 8,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategies"
+          },
+          "strategy_capacity": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy Capacity"
+          },
+          "time_limit_seconds": {
+            "default": 8,
+            "exclusiveMinimum": 0.0,
+            "maximum": 15.0,
+            "title": "Time Limit Seconds",
+            "type": "number"
+          }
+        },
+        "title": "Optimization",
+        "type": "object"
+      },
+      "Outcome": {
+        "additionalProperties": false,
+        "properties": {
+          "endpoint": {
+            "anyOf": [
+              {
+                "enum": [
+                  0,
+                  1
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpoint"
+          },
+          "gmv": {
+            "anyOf": [
+              {
+                "maximum": 100000000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gmv"
+          },
+          "outcome_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome Id"
+          },
+          "unit_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Unit Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit_id"
+        ],
+        "title": "Outcome",
+        "type": "object"
+      },
+      "Randomize": {
+        "additionalProperties": false,
+        "properties": {
+          "block_size": {
+            "default": 24,
+            "maximum": 100.0,
+            "minimum": 6.0,
+            "title": "Block Size",
+            "type": "integer"
+          },
+          "experiment_id": {
+            "default": "A",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Experiment Id",
+            "type": "string"
+          },
+          "method": {
+            "default": "stratified",
+            "enum": [
+              "complete",
+              "stratified",
+              "blocked",
+              "cluster"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "n_units": {
+            "default": 300,
+            "maximum": 2000.0,
+            "minimum": 3.0,
+            "title": "N Units",
+            "type": "integer"
+          },
+          "ratio": {
+            "default": 1,
+            "maximum": 4.0,
+            "minimum": 0.25,
+            "title": "Ratio",
+            "type": "number"
+          },
+          "seed": {
+            "default": 42,
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "title": "Randomize",
+        "type": "object"
+      },
+      "Simulation": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline_repurchase_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Repurchase Rate"
+          },
+          "budget": {
+            "default": 1000,
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Budget",
+            "type": "number"
+          },
+          "candidate_count": {
+            "default": 1750,
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Candidate Count",
+            "type": "integer"
+          },
+          "contact_cost": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact Cost"
+          },
+          "contribution_margin_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contribution Margin Rate"
+          },
+          "coupon_platform_share": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Platform Share"
+          },
+          "coupon_redemption_rate": {
+            "default": 0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Coupon Redemption Rate",
+            "type": "number"
+          },
+          "coupon_value": {
+            "default": 0,
+            "maximum": 500.0,
+            "minimum": 0.0,
+            "title": "Coupon Value",
+            "type": "number"
+          },
+          "incremental_order_value": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incremental Order Value"
+          },
+          "incremental_repurchase_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": -1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incremental Repurchase Rate"
+          },
+          "incremental_service_cost": {
+            "anyOf": [
+              {
+                "maximum": 500.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incremental Service Cost"
+          },
+          "review_cost": {
+            "default": 0,
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Review Cost",
+            "type": "number"
+          },
+          "scenario": {
+            "default": "S03",
+            "enum": [
+              "S01",
+              "S02",
+              "S03",
+              "S04"
+            ],
+            "title": "Scenario",
+            "type": "string"
+          }
+        },
+        "title": "Simulation",
+        "type": "object"
+      },
+      "StudyDesign": {
+        "additionalProperties": false,
+        "properties": {
+          "alpha": {
+            "default": 0.05,
+            "maximum": 0.25,
+            "minimum": 0.0001,
+            "title": "Alpha",
+            "type": "number"
+          },
+          "attrition": {
+            "anyOf": [
+              {
+                "maximum": 0.9,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attrition"
+          },
+          "available_n": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available N"
+          },
+          "baseline_rate": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1.0,
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Rate"
+          },
+          "cluster_cv": {
+            "anyOf": [
+              {
+                "maximum": 10.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cluster Cv"
+          },
+          "correction": {
+            "default": "bonferroni",
+            "enum": [
+              "bonferroni",
+              "holm",
+              "none"
+            ],
+            "title": "Correction",
+            "type": "string"
+          },
+          "experiment_id": {
+            "default": "A",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Experiment Id",
+            "type": "string"
+          },
+          "experimental_rate": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1.0,
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experimental Rate"
+          },
+          "groups": {
+            "default": 3,
+            "maximum": 6.0,
+            "minimum": 2.0,
+            "title": "Groups",
+            "type": "integer"
+          },
+          "icc": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icc"
+          },
+          "mde": {
+            "anyOf": [
+              {
+                "maximum": 0.99,
+                "minimum": -0.99,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mde"
+          },
+          "mean_cluster_size": {
+            "anyOf": [
+              {
+                "maximum": 1000.0,
+                "minimum": 1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Cluster Size"
+          },
+          "power": {
+            "default": 0.8,
+            "maximum": 0.999,
+            "minimum": 0.5,
+            "title": "Power",
+            "type": "number"
+          },
+          "ratio": {
+            "default": 1,
+            "maximum": 4.0,
+            "minimum": 0.25,
+            "title": "Ratio",
+            "type": "number"
+          },
+          "relative_mde": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": -1.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relative Mde"
+          },
+          "sample_per_arm": {
+            "anyOf": [
+              {
+                "maximum": 10000000.0,
+                "minimum": 2.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Per Arm"
+          }
+        },
+        "title": "StudyDesign",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "tools": [
+    {
+      "business_limit": "商品 GMV 为已送达商品额，范围按请求过滤。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "get_business_kpis",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "start_date",
+          "required": false,
+          "schema": {
+            "default": "2016-09-01",
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "end_date",
+          "required": false,
+          "schema": {
+            "default": "2018-07-31",
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "state",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          }
+        },
+        {
+          "in": "query",
+          "name": "city",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "minLength": 1,
+                "pattern": "^[A-Za-z\\u00C0-\\u024F0-9 .'-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          }
+        },
+        {
+          "in": "query",
+          "name": "category",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "pattern": "^(?:[a-z][a-z0-9_]{0,99}|__unknown__)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        {
+          "in": "query",
+          "name": "seller_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Id"
+          }
+        },
+        {
+          "in": "query",
+          "name": "status",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "delivered",
+                  "canceled",
+                  "unavailable",
+                  "shipped",
+                  "invoiced",
+                  "processing",
+                  "created",
+                  "approved"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        }
+      ],
+      "path": "/api/v1/overview/kpis",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    },
+    {
+      "business_limit": "客户数在每个查询粒度重新去重。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "query_sales_trend",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "period",
+          "required": false,
+          "schema": {
+            "default": "month",
+            "enum": [
+              "month",
+              "quarter",
+              "year"
+            ],
+            "title": "Period",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "start_date",
+          "required": false,
+          "schema": {
+            "default": "2016-09-01",
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "end_date",
+          "required": false,
+          "schema": {
+            "default": "2018-07-31",
+            "format": "date",
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "state",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          }
+        },
+        {
+          "in": "query",
+          "name": "city",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "minLength": 1,
+                "pattern": "^[A-Za-z\\u00C0-\\u024F0-9 .'-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          }
+        },
+        {
+          "in": "query",
+          "name": "category",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "pattern": "^(?:[a-z][a-z0-9_]{0,99}|__unknown__)$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          }
+        },
+        {
+          "in": "query",
+          "name": "seller_id",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{32}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seller Id"
+          }
+        },
+        {
+          "in": "query",
+          "name": "status",
+          "required": false,
+          "schema": {
+            "anyOf": [
+              {
+                "enum": [
+                  "delivered",
+                  "canceled",
+                  "unavailable",
+                  "shipped",
+                  "invoiced",
+                  "processing",
+                  "created",
+                  "approved"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        }
+      ],
+      "path": "/api/v1/sales/monthly",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    },
+    {
+      "business_limit": "Phase 05 固定观察窗。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "analyze_customer_segment",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page_size",
+          "required": false,
+          "schema": {
+            "default": 100,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "按冻结字段 segment_code 精确筛选",
+          "in": "query",
+          "name": "segment",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "sort",
+          "schema": {
+            "enum": [
+              "gmv",
+              "orders"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "order",
+          "schema": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/customers/segments",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {
+        "data_nature": "DERIVED_OBSERVED",
+        "fixed_window": true,
+        "restricted_rows": false,
+        "source_file": "data/output/user_analysis/RFM用户分层汇总.csv",
+        "source_version": "phase05"
+      }
+    },
+    {
+      "business_limit": "使用一个稳定商家 ID，结果有行数上限。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "query_seller_risk",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "seller_id",
+          "required": true,
+          "schema": {
+            "title": "Seller Id",
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/sellers/detail/{seller_id}",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    },
+    {
+      "business_limit": "沿用严格单商家线路口径。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "analyze_logistics_route",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page_size",
+          "required": false,
+          "schema": {
+            "default": 100,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "按冻结字段 analysis_scope 精确筛选",
+          "in": "query",
+          "name": "scope",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 customer_state 精确筛选",
+          "in": "query",
+          "name": "state",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 route 精确筛选",
+          "in": "query",
+          "name": "route",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "sort",
+          "schema": {
+            "enum": [
+              "customer_state",
+              "gmv_brl",
+              "orders"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "order",
+          "schema": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/logistics/routes",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {
+        "data_nature": "DERIVED_OBSERVED",
+        "fixed_window": true,
+        "restricted_rows": false,
+        "source_file": "data/output/logistics_analysis/州际运输线路.csv",
+        "source_version": "phase08"
+      }
+    },
+    {
+      "business_limit": "Phase 09 锁定结果，按场景比较。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "get_model_metrics",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page_size",
+          "required": false,
+          "schema": {
+            "default": 100,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "按冻结字段 scenario 精确筛选",
+          "in": "query",
+          "name": "scenario",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 model_name 精确筛选",
+          "in": "query",
+          "name": "model",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 split 精确筛选",
+          "in": "query",
+          "name": "split",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 model_variant 精确筛选",
+          "in": "query",
+          "name": "model_variant",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "sort",
+          "schema": {
+            "enum": [
+              "average_precision",
+              "n",
+              "roc_auc",
+              "scenario"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "order",
+          "schema": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/ml/logistics/metrics",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {
+        "data_nature": "PREDICTED",
+        "fixed_window": true,
+        "restricted_rows": false,
+        "source_file": "data/output/logistics_ml/锁定测试集模型指标.csv",
+        "source_version": "s9_931ec56ea5592e04abda"
+      }
+    },
+    {
+      "business_limit": "Phase 11 锁定结果，仅用于人工复核与实验。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "get_repurchase_model_metrics",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "page",
+          "required": false,
+          "schema": {
+            "default": 1,
+            "title": "Page",
+            "type": "integer"
+          }
+        },
+        {
+          "in": "query",
+          "name": "page_size",
+          "required": false,
+          "schema": {
+            "default": 100,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        {
+          "description": "按冻结字段 scenario 精确筛选",
+          "in": "query",
+          "name": "scenario",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 model 精确筛选",
+          "in": "query",
+          "name": "model",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 split 精确筛选",
+          "in": "query",
+          "name": "split",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 horizon_days 精确筛选",
+          "in": "query",
+          "name": "horizon_days",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 target 精确筛选",
+          "in": "query",
+          "name": "target",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "description": "按冻结字段 selected_model 精确筛选",
+          "in": "query",
+          "name": "selected_model",
+          "required": false,
+          "schema": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "sort",
+          "schema": {
+            "enum": [
+              "ap",
+              "brier",
+              "n",
+              "roc_auc",
+              "scenario"
+            ],
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "order",
+          "schema": {
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          }
+        }
+      ],
+      "path": "/api/v1/ml/repurchase/metrics",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {
+        "data_nature": "PREDICTED",
+        "fixed_window": true,
+        "restricted_rows": false,
+        "source_file": "data/output/customer_repurchase_ml_research/锁定测试集模型指标.csv",
+        "source_version": "s11pub_38c4426e7ff0e061a3"
+      }
+    },
+    {
+      "business_limit": "输出仅含假设收益，独立会话计算。",
+      "execution_allowed": false,
+      "method": "POST",
+      "name": "simulate_marketing_strategy",
+      "parameters": [],
+      "path": "/api/v1/strategy/simulate",
+      "request_body": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Simulation"
+            }
+          }
+        },
+        "required": true
+      },
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    },
+    {
+      "business_limit": "求解结果仅用于离线决策，保留可行与最优状态。",
+      "execution_allowed": false,
+      "method": "POST",
+      "name": "optimize_resource_allocation",
+      "parameters": [],
+      "path": "/api/v1/strategy/optimize",
+      "request_body": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Optimization"
+            }
+          }
+        },
+        "required": true
+      },
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    },
+    {
+      "business_limit": "沿用 Phase 12 功效方法和历史容量限制。",
+      "execution_allowed": false,
+      "method": "POST",
+      "name": "calculate_experiment_sample_size",
+      "parameters": [],
+      "path": "/api/v1/experiments/sample-size",
+      "request_body": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/StudyDesign"
+            }
+          }
+        },
+        "required": true
+      },
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    },
+    {
+      "business_limit": "历史验收、当前连接与本次指纹状态分别返回。",
+      "execution_allowed": false,
+      "method": "GET",
+      "name": "query_data_provenance",
+      "parameters": [
+        {
+          "in": "query",
+          "name": "verify_files",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Verify Files",
+            "type": "boolean"
+          }
+        },
+        {
+          "in": "query",
+          "name": "verify_database",
+          "required": false,
+          "schema": {
+            "default": false,
+            "title": "Verify Database",
+            "type": "boolean"
+          }
+        }
+      ],
+      "path": "/api/v1/system/data-quality",
+      "request_body": null,
+      "returns": {
+        "data": "endpoint-specific payload",
+        "metadata": "source, version, filters, scope and evidence nature where applicable",
+        "status": "success or error",
+        "warnings": "list"
+      },
+      "source_scope": {}
+    }
+  ],
+  "version": "s13_1.0.1"
+}

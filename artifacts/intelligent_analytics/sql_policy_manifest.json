@@ -1,0 +1,55 @@
+{
+  "approved_column_grants": {
+    "fact_order_items": [
+      "category_id",
+      "freight_value",
+      "order_id",
+      "order_status",
+      "order_year_month",
+      "price",
+      "purchase_date"
+    ],
+    "fact_orders": [
+      "customer_state",
+      "freight_amount",
+      "is_late_delivery",
+      "item_amount",
+      "item_count",
+      "order_id",
+      "order_status",
+      "order_year_month",
+      "payment_amount",
+      "purchase_date",
+      "purchase_year"
+    ]
+  },
+  "concurrent_queries": 1,
+  "customer_identifiers_granted": false,
+  "default_end_date": "2018-07-31",
+  "dialect": "mysql",
+  "fixture_port": 33329,
+  "fixture_schema": "ecommerce_ai_fixture",
+  "formal_account": "olist_ai_reader@localhost",
+  "formal_enabled_by_default": false,
+  "formal_mysql_verified": false,
+  "max_ast_nodes": 420,
+  "max_query_time_ms": 4500,
+  "max_result_bytes": 131072,
+  "max_sum_of_estimated_rows_per_scan": 500000,
+  "maximum_cte_depth": 1,
+  "maximum_end_date": "2018-10-31",
+  "maximum_joins": 1,
+  "mode_data_source_distinct": true,
+  "plan_reuse": false,
+  "plan_ttl_seconds": 180,
+  "policy_version": "olist-ai-sql-v1",
+  "result_rows_max": 100,
+  "sql_statement_owner": "typed_query_spec_and_predefined_aggregate_compiler",
+  "sql_text_from_model_is_executable": false,
+  "sqlglot": "30.27.0",
+  "start_date": "2016-09-01",
+  "verified_artifacts": [
+    "isolated_mysql_verification.json",
+    "isolated_mysql_api_verification.json"
+  ]
+}

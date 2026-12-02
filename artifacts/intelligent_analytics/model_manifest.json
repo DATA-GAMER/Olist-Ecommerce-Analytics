@@ -1,0 +1,296 @@
+{
+  "registered_at_utc": "2026-11-27T04:38:27.114173+00:00",
+  "selected_model": {
+    "available": true,
+    "status": "AVAILABLE_LOCAL",
+    "message": null,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "loaded": false,
+    "device_requested": "auto",
+    "context_length": 2048,
+    "max_new_tokens": 256,
+    "oom_count": 0,
+    "failed_runs": 0,
+    "inference_backend": "transformers_local_only",
+    "prompt_template_version": "s14_chatml_v1"
+  },
+  "generation": {
+    "seed": 42,
+    "temperature": 0,
+    "top_p": null,
+    "prompt_template_version": "s14_chatml_v1",
+    "sampling": "greedy",
+    "transport": "local_only",
+    "quantization": "none"
+  },
+  "models": [
+    {
+      "name": "Qwen2.5-1.5B-Instruct",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "architecture": "qwen2",
+      "license": "apache-2.0",
+      "official_source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "status": "LOCAL_COMPLETE",
+      "path": "D:\\models\\Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "format": "safetensors",
+      "stored_dtype": "bfloat16",
+      "weight_bytes": 3087467144,
+      "files": {
+        "LICENSE": {
+          "bytes": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        "config.json": {
+          "bytes": 660,
+          "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+        },
+        "generation_config.json": {
+          "bytes": 242,
+          "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+        },
+        "merges.txt": {
+          "bytes": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        "model.safetensors": {
+          "bytes": 3087467144,
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+        },
+        "tokenizer.json": {
+          "bytes": 7031645,
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        "tokenizer_config.json": {
+          "bytes": 7305,
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "sha256": "b0ca5fecd487ebd19eec9dd327dc56c5676bd69f613fc83adb1bd083de4cc3a8",
+      "phase10_compatible_sha256": "9fefc50983db24a88c330d545b7393696577e3c2c21b8f828e9bbb5435794524",
+      "chat_template_sha256": "2e2d2512cfe46af53dc1eed45368ecaab26ac4461c480e6b69fe571cf0ceaa75"
+    },
+    {
+      "name": "Qwen2.5-3B-Instruct",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "architecture": "qwen2",
+      "license": "qwen-research",
+      "official_source": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "status": "LOCAL_INCOMPLETE",
+      "path": "D:\\models\\Qwen2.5-3B-Instruct",
+      "incomplete_files": [
+        "merges.txt.incomplete",
+        "tokenizer.json.incomplete",
+        "vocab.json.incomplete"
+      ],
+      "weight_bytes": 6171926992
+    },
+    {
+      "name": "Qwen3-1.7B",
+      "model_id": "Qwen/Qwen3-1.7B",
+      "architecture": "qwen3",
+      "license": "apache-2.0",
+      "official_source": "https://huggingface.co/Qwen/Qwen3-1.7B",
+      "status": "LOCAL_COMPLETE",
+      "path": "D:\\models\\Qwen3-1.7B",
+      "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "format": "safetensors",
+      "stored_dtype": "bfloat16",
+      "weight_bytes": 4063515592,
+      "files": {
+        "LICENSE": {
+          "bytes": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        "config.json": {
+          "bytes": 726,
+          "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197"
+        },
+        "generation_config.json": {
+          "bytes": 239,
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+        },
+        "merges.txt": {
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        "model-00001-of-00002.safetensors": {
+          "bytes": 3441185608,
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+        },
+        "model-00002-of-00002.safetensors": {
+          "bytes": 622329984,
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 25605,
+          "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "tokenizer_config.json": {
+          "bytes": 9732,
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+        },
+        "vocab.json": {
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "sha256": "24670a99bf81dbddefb4e4d613bcad94498105082e65a4d3f2e0f452f8b54ee7",
+      "phase10_compatible_sha256": "f31ac250cc2c427f65250bf2785235a57cb3000fb2bf3193b669913d37f90bf4",
+      "chat_template_sha256": "41d5929bf73796beb66809ac700b2cf3ff81694f933e5c14d52b7fd6963c947d"
+    },
+    {
+      "name": "Qwen3-4B-Instruct-2507",
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "architecture": "qwen3",
+      "license": "apache-2.0",
+      "official_source": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "status": "NOT_LOCAL"
+    },
+    {
+      "name": "Qwen3-8B-Instruct",
+      "model_id": "Qwen/Qwen3-8B",
+      "architecture": "qwen3",
+      "license": "apache-2.0",
+      "official_source": "https://huggingface.co/Qwen/Qwen3-8B",
+      "status": "LOCAL_COMPLETE",
+      "path": "D:\\models\\Qwen3-8B-Instruct",
+      "revision": null,
+      "format": "safetensors",
+      "stored_dtype": "bfloat16",
+      "weight_bytes": 16381516776,
+      "files": {
+        "LICENSE": {
+          "bytes": 11343
+        },
+        "config.json": {
+          "bytes": 728
+        },
+        "generation_config.json": {
+          "bytes": 239
+        },
+        "model-00001-of-00005.safetensors": {
+          "bytes": 3996250744
+        },
+        "model-00002-of-00005.safetensors": {
+          "bytes": 3993160032
+        },
+        "model-00003-of-00005.safetensors": {
+          "bytes": 3959604768
+        },
+        "model-00004-of-00005.safetensors": {
+          "bytes": 3187841392
+        },
+        "model-00005-of-00005.safetensors": {
+          "bytes": 1244659840
+        },
+        "model.safetensors.index.json": {
+          "bytes": 32878
+        },
+        "tokenizer.json": {
+          "bytes": 11422654
+        },
+        "tokenizer_config.json": {
+          "bytes": 9732
+        },
+        "vocab.json": {
+          "bytes": 2776833
+        }
+      },
+      "sha256": null,
+      "phase10_compatible_sha256": null,
+      "chat_template_sha256": "41d5929bf73796beb66809ac700b2cf3ff81694f933e5c14d52b7fd6963c947d"
+    },
+    {
+      "name": "bge-m3",
+      "model_id": "BAAI/bge-m3",
+      "architecture": "xlm-roberta",
+      "license": "mit",
+      "official_source": "https://huggingface.co/BAAI/bge-m3",
+      "status": "LOCAL_COMPLETE",
+      "path": "D:\\models\\bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "format": "bin",
+      "weight_bytes": 2271145830,
+      "files": {
+        "config.json": {
+          "bytes": 687,
+          "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+        },
+        "pytorch_model.bin": {
+          "bytes": 2271145830,
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+        },
+        "sentencepiece.bpe.model": {
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        "special_tokens_map.json": {
+          "bytes": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "tokenizer.json": {
+          "bytes": 17098108,
+          "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+        },
+        "tokenizer_config.json": {
+          "bytes": 444,
+          "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+        }
+      },
+      "sha256": "8319dae0de722bdcfc9df2e700b5f040f7be0a9cf0c2689964e4470f25c8d5de",
+      "phase10_compatible_sha256": "b49606b3b36c3d2b8de93af49ea119394672ddba2c0784b1e17e5d0aeffe90c4"
+    },
+    {
+      "name": "bge-reranker-v2-m3",
+      "model_id": "BAAI/bge-reranker-v2-m3",
+      "architecture": "xlm-roberta",
+      "license": "apache-2.0",
+      "official_source": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+      "status": "LOCAL_COMPLETE",
+      "path": "D:\\models\\bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "format": "safetensors",
+      "weight_bytes": 2271071852,
+      "files": {
+        "config.json": {
+          "bytes": 795
+        },
+        "model.safetensors": {
+          "bytes": 2271071852
+        },
+        "sentencepiece.bpe.model": {
+          "bytes": 5069051
+        },
+        "special_tokens_map.json": {
+          "bytes": 964
+        },
+        "tokenizer.json": {
+          "bytes": 17098273
+        },
+        "tokenizer_config.json": {
+          "bytes": 1173
+        }
+      },
+      "sha256": null,
+      "phase10_compatible_sha256": null
+    }
+  ],
+  "default_matches_phase10_weight_pin": true,
+  "source_documents": [
+    "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+    "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "https://huggingface.co/Qwen/Qwen3-1.7B",
+    "https://huggingface.co/BAAI/bge-m3",
+    "https://huggingface.co/docs/transformers/main/installation"
+  ]
+}

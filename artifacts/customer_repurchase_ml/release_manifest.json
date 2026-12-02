@@ -1,0 +1,775 @@
+{
+  "checks": [
+    {
+      "check": "MySQL version",
+      "status": "PASS"
+    },
+    {
+      "check": "Authenticated MySQL account",
+      "status": "PASS"
+    },
+    {
+      "check": "Selected database",
+      "status": "PASS"
+    },
+    {
+      "check": "MySQL strict session mode",
+      "status": "PASS"
+    },
+    {
+      "check": "Database and client character sets",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen publication input index SHA-256",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen research version",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen input files",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen CSVs, figures, reports and model artifact SHA-256",
+      "status": "PASS"
+    },
+    {
+      "check": "Upstream registry SHA-256",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream table baseline count",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen upstream file baseline count",
+      "status": "PASS"
+    },
+    {
+      "check": "646 upstream file fingerprints",
+      "status": "PASS"
+    },
+    {
+      "check": "Original research manifest version",
+      "status": "PASS"
+    },
+    {
+      "check": "Original research source hashes",
+      "status": "PASS"
+    },
+    {
+      "check": "All three business gates preserve offline-only status",
+      "status": "PASS"
+    },
+    {
+      "check": "43 upstream database checksums before publication",
+      "status": "PASS"
+    },
+    {
+      "check": "Existing official checksum availability",
+      "status": "PASS"
+    },
+    {
+      "check": "Unique candidate and backup names absent",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen snapshot row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen label row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen prediction row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen model_metrics row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen budget row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen segmentation row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen action row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Imported frozen recommendation row count",
+      "status": "PASS"
+    },
+    {
+      "check": "候选表集合",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_snapshot_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_label_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 概率范围数据库约束",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_prediction_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_model_metrics_20261126_154923_541206 锁定样本及阳性数与发布标签汇总一致",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_budget_20261126_154923_541206 锁定样本及阳性数与发布标签汇总一致",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_segmentation_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_action_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 DDL 列顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 DDL 主键顺序",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 InnoDB 基础表及 utf8mb4 排序规则",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 字段类型、列顺序、可空性与字符集",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 联合主键及辅助索引",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 读取 MySQL 警告",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 实际行数",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 冻结 CSV 与 MySQL 逐行内容指纹",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 所有行引用本次冻结发布版本",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 关键字段非空值",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 有效性、范围、成熟时点、离线状态",
+      "status": "PASS"
+    },
+    {
+      "check": "候选 _s11_load_recommendation_20261126_154923_541206 与预测快照、标签或分层的关联",
+      "status": "PASS"
+    },
+    {
+      "check": "候选每个场景用户标签覆盖三结局和三个窗口",
+      "status": "PASS"
+    },
+    {
+      "check": "Eight candidate checksums available",
+      "status": "PASS"
+    },
+    {
+      "check": "43 upstream database checksums before atomic rename",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen publication files before atomic rename",
+      "status": "PASS"
+    },
+    {
+      "check": "646 upstream file fingerprints before atomic rename",
+      "status": "PASS"
+    },
+    {
+      "check": "Only Phase 11 operation-owned names enter the rename",
+      "status": "PASS"
+    },
+    {
+      "check": "Readback checksums of eight formal tables",
+      "status": "PASS"
+    },
+    {
+      "check": "Published snapshot row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published label row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published prediction row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published model_metrics row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published budget row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published segmentation row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published action row count",
+      "status": "PASS"
+    },
+    {
+      "check": "Published recommendation row count",
+      "status": "PASS"
+    },
+    {
+      "check": "43 upstream database checksums after atomic publication",
+      "status": "PASS"
+    },
+    {
+      "check": "Frozen publication files after atomic publication",
+      "status": "PASS"
+    },
+    {
+      "check": "646 upstream files after atomic publication",
+      "status": "PASS"
+    }
+  ],
+  "checksums": {
+    "ecommerce_analysis.fact_customer_marketing_action": 2217918699,
+    "ecommerce_analysis.fact_customer_recommendation_candidate": 694130800,
+    "ecommerce_analysis.fact_customer_repurchase_budget": 97351808,
+    "ecommerce_analysis.fact_customer_repurchase_label": 1032646881,
+    "ecommerce_analysis.fact_customer_repurchase_model_metrics": 951060063,
+    "ecommerce_analysis.fact_customer_repurchase_prediction": 1065907279,
+    "ecommerce_analysis.fact_customer_repurchase_segmentation": 1641177411,
+    "ecommerce_analysis.fact_customer_repurchase_snapshot": 1325001383
+  },
+  "connection": {
+    "account": "olist_publisher@localhost",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_unicode_ci",
+    "database": "ecommerce_analysis",
+    "max_allowed_packet": 67108864,
+    "sql_mode": [
+      "ERROR_FOR_DIVISION_BY_ZERO",
+      "NO_ENGINE_SUBSTITUTION",
+      "NO_ZERO_DATE",
+      "NO_ZERO_IN_DATE",
+      "ONLY_FULL_GROUP_BY",
+      "STRICT_TRANS_TABLES"
+    ],
+    "version": "8.0.36"
+  },
+  "forward": [
+    [
+      "_s11_load_snapshot_20261126_154923_541206",
+      "fact_customer_repurchase_snapshot"
+    ],
+    [
+      "_s11_load_label_20261126_154923_541206",
+      "fact_customer_repurchase_label"
+    ],
+    [
+      "_s11_load_prediction_20261126_154923_541206",
+      "fact_customer_repurchase_prediction"
+    ],
+    [
+      "_s11_load_model_metrics_20261126_154923_541206",
+      "fact_customer_repurchase_model_metrics"
+    ],
+    [
+      "_s11_load_budget_20261126_154923_541206",
+      "fact_customer_repurchase_budget"
+    ],
+    [
+      "_s11_load_segmentation_20261126_154923_541206",
+      "fact_customer_repurchase_segmentation"
+    ],
+    [
+      "_s11_load_action_20261126_154923_541206",
+      "fact_customer_marketing_action"
+    ],
+    [
+      "_s11_load_recommendation_20261126_154923_541206",
+      "fact_customer_recommendation_candidate"
+    ]
+  ],
+  "frozen_inputs_sha256": "146d202e6fe683acd1a2d7eda8052f2b085992bfc07f8d53f8b865c597b1c1ce",
+  "model_business_status": "offline_research_only",
+  "operation_id": "20261126_154923_541206",
+  "previous_tables": {},
+  "published_at": "2026-11-26T16:03:53.510920+08:00",
+  "release_version": "s11pub_38c4426e7ff0e061a3",
+  "research_version": "s11_997203216531794a1a",
+  "rollback": [
+    [
+      "fact_customer_repurchase_snapshot",
+      "_s11_load_snapshot_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_repurchase_label",
+      "_s11_load_label_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_repurchase_prediction",
+      "_s11_load_prediction_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_repurchase_model_metrics",
+      "_s11_load_model_metrics_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_repurchase_budget",
+      "_s11_load_budget_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_repurchase_segmentation",
+      "_s11_load_segmentation_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_marketing_action",
+      "_s11_load_action_20261126_154923_541206"
+    ],
+    [
+      "fact_customer_recommendation_candidate",
+      "_s11_load_recommendation_20261126_154923_541206"
+    ]
+  ],
+  "rows": {
+    "fact_customer_marketing_action": 2310,
+    "fact_customer_recommendation_candidate": 36240,
+    "fact_customer_repurchase_budget": 90,
+    "fact_customer_repurchase_label": 2425113,
+    "fact_customer_repurchase_model_metrics": 141,
+    "fact_customer_repurchase_prediction": 2069666,
+    "fact_customer_repurchase_segmentation": 23090,
+    "fact_customer_repurchase_snapshot": 269457
+  },
+  "typed_row_digests": {
+    "action": {
+      "rows": 2310,
+      "sha256_multiset": "c9bcf396692cf034f416f8a29c5b589296f5c68457af3a68a5265690d4f47db2"
+    },
+    "budget": {
+      "rows": 90,
+      "sha256_multiset": "de65e87331ac68395ff87b0fcd409af597be6777e7d9bf1f37cb5901bc54620e"
+    },
+    "label": {
+      "rows": 2425113,
+      "sha256_multiset": "15212f42b550440fccfe8123cab42de4caf386d94b5f2f5d01ffa5e659b3aa34"
+    },
+    "model_metrics": {
+      "rows": 141,
+      "sha256_multiset": "d0baf85a8ce1f4d89945cebc2564733438227e21141f3a451a8c4da8d9e3e074"
+    },
+    "prediction": {
+      "rows": 2069666,
+      "sha256_multiset": "2de6de5aad9f11b24a7a973042cfffac8e401e3de4617a9a34af5b58b86ba552"
+    },
+    "recommendation": {
+      "rows": 36240,
+      "sha256_multiset": "4586f640affc46178448f64662bdc560498769848d9b1e9a4fddc9083cdf6681"
+    },
+    "segmentation": {
+      "rows": 23090,
+      "sha256_multiset": "6e9b16fea43492000ac8b23615a83831ccea1b341d9df416e0765b67fd32949a"
+    },
+    "snapshot": {
+      "rows": 269457,
+      "sha256_multiset": "89e6e1c25768dd4b09a140ac635558a6b6b1f20ebb7b6662c72329efe89a1194"
+    }
+  },
+  "upstream_database_checksums": {
+    "ecommerce_analysis.category_translation": 3488287972,
+    "ecommerce_analysis.customers": 2317355235,
+    "ecommerce_analysis.dim_categories": 263107098,
+    "ecommerce_analysis.dim_products": 666273511,
+    "ecommerce_analysis.dim_sellers": 2303188194,
+    "ecommerce_analysis.fact_category_competition": 2770877738,
+    "ecommerce_analysis.fact_customer_behavior": 2175647961,
+    "ecommerce_analysis.fact_customer_experience_action": 4043559718,
+    "ecommerce_analysis.fact_customer_purchase_days": 742717175,
+    "ecommerce_analysis.fact_customer_purchase_events": 3328349089,
+    "ecommerce_analysis.fact_customer_review_analysis": 3231597716,
+    "ecommerce_analysis.fact_customer_review_dimension": 4235659213,
+    "ecommerce_analysis.fact_customer_review_monthly": 2360269294,
+    "ecommerce_analysis.fact_logistics_action": 4175590788,
+    "ecommerce_analysis.fact_logistics_bottleneck": 1041438804,
+    "ecommerce_analysis.fact_logistics_category": 3174152232,
+    "ecommerce_analysis.fact_logistics_monthly": 84084110,
+    "ecommerce_analysis.fact_logistics_route": 334983052,
+    "ecommerce_analysis.fact_ml_dataset_split": 3145792053,
+    "ecommerce_analysis.fact_ml_feature_importance": 2085630959,
+    "ecommerce_analysis.fact_ml_model_metrics": 3807412694,
+    "ecommerce_analysis.fact_ml_order_features": 2144420403,
+    "ecommerce_analysis.fact_ml_order_predictions": 1901154199,
+    "ecommerce_analysis.fact_ml_order_targets": 1913650619,
+    "ecommerce_analysis.fact_ml_risk_action": 1070648632,
+    "ecommerce_analysis.fact_order_fulfillment": 2496463172,
+    "ecommerce_analysis.fact_order_items": 3052285968,
+    "ecommerce_analysis.fact_orders": 2820639731,
+    "ecommerce_analysis.fact_review_complaint_bridge": 1927269588,
+    "ecommerce_analysis.fact_review_text_analysis": 657298384,
+    "ecommerce_analysis.fact_review_topic": 3259046777,
+    "ecommerce_analysis.fact_seller_category": 516017497,
+    "ecommerce_analysis.fact_seller_cohort": 2664548221,
+    "ecommerce_analysis.fact_seller_monthly": 865347464,
+    "ecommerce_analysis.fact_seller_operation": 3044621294,
+    "ecommerce_analysis.fact_seller_segmentation": 2679132424,
+    "ecommerce_analysis.geolocation": 1229700248,
+    "ecommerce_analysis.order_items": 2058807150,
+    "ecommerce_analysis.order_payments": 3210403026,
+    "ecommerce_analysis.order_reviews": 1864777725,
+    "ecommerce_analysis.orders": 1127600582,
+    "ecommerce_analysis.products": 1097365786,
+    "ecommerce_analysis.sellers": 1931859084
+  },
+  "upstream_files": 646
+}

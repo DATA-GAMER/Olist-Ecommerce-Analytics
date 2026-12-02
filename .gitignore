@@ -1,0 +1,131 @@
+.bi_deps/
+.bi_runtime/
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+reports/bi_runtime/
+.idea/
+data/raw/
+data/output/
+models/
+*.pyc
+*.pyo
+.DS_Store
+reports/backups/
+reports/bi_runs/*/browser/screenshots/
+
+# ===== Public repository safety rules =====
+# Local and derived datasets
+# Local secrets
+.streamlit/secrets.toml
+# Execution logs and backups
+*.log
+*.bak
+# Experimental records and large data files
+*.jsonl
+*.parquet
+*.joblib
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.db
+*.sqlite
+# Credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+# Generated artifacts: publish only curated public demos
+artifacts/*
+
+# ===== Phase 16 Public Release =====
+
+# Exclude generated research and runtime reports
+reports/*
+
+# Public demo verification receipts (no business metrics, customer data or PII)
+!reports/
+reports/*
+!reports/11_customer_repurchase_ml_database_verification.json
+!reports/12_business_strategy_database_verification.json
+!reports/12_business_strategy_release_report.md
+
+# Historical full-research reports stay private (they contain real Olist aggregates).
+# reports/15_project_final_report.md is intentionally not re-included.
+
+# Historical full-research portfolio with real Olist aggregates stays private.
+docs/portfolio.md
+
+# Allow only the curated demo directory and its files.
+# The secret patterns below are intentionally later, so they still override this exception.
+!artifacts/public_demo/
+!artifacts/public_demo/**
+
+# Reviewed public metadata catalogs needed by the synthetic demo.
+# The directories are unignored, all contents are re-ignored, then only the
+# reviewed public files are unignored. Private models, benchmarks, knowledge
+# index, gold datasets and research results stay excluded.
+!artifacts/bi_platform/
+artifacts/bi_platform/*
+!artifacts/bi_platform/manifest.json
+!artifacts/bi_platform/metric_catalog.json
+!artifacts/bi_platform/schema_catalog.json
+!artifacts/bi_platform/tool_registry.json
+!artifacts/bi_platform/evidence_catalog.json
+!artifacts/bi_platform/upstream_fingerprints.json
+
+!artifacts/intelligent_analytics/
+artifacts/intelligent_analytics/*
+!artifacts/intelligent_analytics/manifest.json
+!artifacts/intelligent_analytics/entities_catalog.json
+!artifacts/intelligent_analytics/metrics_catalog.json
+!artifacts/intelligent_analytics/join_graph_catalog.json
+!artifacts/intelligent_analytics/schema_catalog.json
+!artifacts/intelligent_analytics/schema_basis_catalog.json
+!artifacts/intelligent_analytics/sql_policy_manifest.json
+!artifacts/intelligent_analytics/model_manifest.json
+!artifacts/intelligent_analytics/retrieval_evaluation.json
+!artifacts/intelligent_analytics/deterministic_routing_evaluation.json
+!artifacts/intelligent_analytics/environment.json
+
+!artifacts/business_strategy/
+artifacts/business_strategy/*
+!artifacts/business_strategy/research_manifest.json
+!artifacts/business_strategy/release_manifest.json
+!artifacts/business_strategy/decision_evidence.json
+!artifacts/business_strategy/config_snapshot.yaml
+!artifacts/business_strategy/source_fingerprints.json
+
+!artifacts/customer_experience/
+artifacts/customer_experience/*
+!artifacts/customer_experience/run_manifest.json
+
+!artifacts/customer_repurchase_ml/
+artifacts/customer_repurchase_ml/*
+!artifacts/customer_repurchase_ml/release_manifest.json
+
+# Exclude local runtime and temporary data
+.streamlit/secrets.toml
+secrets.toml
+*.log
+*.bak
+*.bak*
+*.jsonl
+*.parquet
+*.joblib
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.db
+*.sqlite
+
+# Exclude local credentials
+.env
+.env.*
+*.env
+
+# Local Python environments
+.venv/
