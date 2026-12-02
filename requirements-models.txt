@@ -1,0 +1,7 @@
+# Optional local-model runtime. Not required for the public demo.
+# Verified installed on CPython 3.13.5 / Windows 11 on 2026-12-02:
+#   torch 2.11.0+cu128 (CUDA 12.8 local build), transformers 5.15.1.
+# Install torch from the matching PyTorch wheel index; the +cu128 local build
+# is not a default PyPI wheel. Model weights are not shipped with this repo.
+torch==2.11.0
+transformers==5.15.1

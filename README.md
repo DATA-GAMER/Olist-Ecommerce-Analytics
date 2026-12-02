@@ -105,6 +105,13 @@
 - `.bi_runtime/`
 - 运行日志、历史 ZIP 文件及私有研究报告。
 
+依赖分层：
+
+- `requirements-lock.txt`：公开演示与基础应用
+- `requirements-research.txt`：完整研究版额外依赖
+- `requirements-models.txt`：可选本地模型运行时
+- `requirements-ci.txt`：CI 确定性测试
+
 ## 6. 环境安装
 
 ### 6.1 环境要求
@@ -130,8 +137,19 @@ python -m pip install -r requirements-lock.txt
 | `requirements-ai.txt` | AI 助手及检索相关依赖 |
 | `requirements-ci.txt` | 自动化测试与 CI 依赖 |
 | `requirements-lock.txt` | 完整依赖版本锁定文件 |
+| `requirements-research.txt` | 完整研究版额外依赖（非公开演示必需） |
+| `requirements-models.txt` | 可选本地模型运行时（平台/CUDA 相关） |
 
 不建议绕过网络或系统安全策略安装软件。如果当前计算机限制软件安装，请使用已经配置好依赖的 Python 环境。
+
+安装模式：
+
+- 公开演示 / 基础应用：`requirements-lock.txt`
+- 完整研究版：`requirements-lock.txt` + `requirements-research.txt`
+- 可选本地模型：`requirements-models.txt`（按匹配的 PyTorch 轮子索引安装；模型权重不随仓库分发）
+- CI：`requirements-ci.txt`（仅确定性测试，不包含研究或可选模型依赖）
+
+上述版本已在 CPython 3.13.5 / Windows 11 上核验；其他平台需自行确认兼容性。
 
 ## 7. 环境配置
 
@@ -172,6 +190,8 @@ New-Item -ItemType Directory -Force data\raw | Out-Null
 
 Copy-Item artifacts\public_demo\data\raw\*.csv data\raw\ -Force
 ```
+
+`artifacts/public_demo/data/raw/` 是公开演示数据源；`data/raw/` 只是本地运行时副本。完整研究版的 `data/output/` 不在公开仓库中。
 
 ### 8.2 启动 BI 服务
 
@@ -297,7 +317,20 @@ python -m pytest -q -ra tests
 
 仓库通过 GitHub Actions 自动执行持续集成测试。
 
-当向 `main` 分支推送代码或创建 Pull Request 时，自动触发 CI 工作流，对公开测试子集进行验证。
+当向 `main` 分支推送代码或创建 Pull Request 时，自动触发 CI 工作流，使用 `requirements-ci.txt` 运行 12 个公开测试文件、140 个测试：
+
+- 5 个 AI 测试文件；
+- 7 个确定性公开回归测试文件（路径安全、SQL 权限、工具集成、标识拒答、缺失资产、本地服务安全、公开演示路径）。
+
+未纳入公开 CI 的测试及原因：
+
+- `tests/test_bi_overview_ui.py`：需要 Streamlit UI；
+- `tests/test_bi_platform.py`：需要 BI app 与冻结资产；
+- `tests/test_business_strategy.py`：需要私有策略研究资产；
+- `tests/run_business_strategy_fixture.py`：需要隔离 MySQL；
+- `tests/test_bi_queries.py`、`tests/test_bi_decisions.py`：未跟踪私有研究测试，含真实研究指标。
+
+完整 MySQL、模型、浏览器和 Windows 启动脚本验收需在本地完成。
 
 ## 13. 安全与数据隐私
 
@@ -322,6 +355,7 @@ python -m pytest -q -ra tests
 5. Text-to-SQL 仅支持受约束的类型化执行计划，不支持任意 SQL 生成和执行。
 6. 完整研究版本仍有 3 个 experience 数据集处于 `SCHEMA_CONTRACT_PENDING` 状态。
 7. 本项目定位为离线决策支持系统，不属于生产自动化系统或交易系统。
+8. 完整研究版额外依赖（`requirements-research.txt`）和可选模型依赖（`requirements-models.txt`）不包含在基础 lock/CI 中；上述版本仅在 Windows 11 / CPython 3.13.5 核验。
 
 ## 15. 后续开发计划
 

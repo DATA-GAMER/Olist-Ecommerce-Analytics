@@ -14,6 +14,19 @@ $python = Resolve-ProjectPython
 
 已验收的核心环境包括 Streamlit 1.45.1、Plotly 5.24.1、Pandas 2.2.3、SciPy 1.15.3、SQLAlchemy 2.0.39、Pydantic 2.11.7、HTTPX 0.28.1、PyMySQL 1.2.0 和 pytest 8.3.4。请使用已安装核心依赖的环境运行 `--no-deps` 安装命令。浏览器验收使用本机 Edge。脚本按显式 `-Python`、`OLIST_PYTHON`、PATH 中的 `python.exe` 解析解释器。
 
+## 公开演示与完整研究数据
+
+- 公开演示仅使用 `artifacts/public_demo/data/raw/` 的 9 个合成 CSV；首次运行复制到 `data/raw/`：
+
+```powershell
+New-Item -ItemType Directory -Force data\raw | Out-Null
+Copy-Item artifacts\public_demo\data\raw\*.csv data\raw\ -Force
+```
+
+- 公开演示设置 `OLIST_PUBLIC_DEMO=1`；`data/output/` 不是必需目录，不支持的页面返回 `REQUIRED_ASSET_MISSING`。
+- 完整研究版使用 `data/output/` 等私有冻结资产，不在公开仓库中分发。
+- 不得将 `artifacts/public_demo` 的合成数据描述为真实 Olist 研究结果。
+
 ## 运行冻结演示
 
 ```powershell

@@ -1,0 +1,12 @@
+# Full research pipeline dependencies. Not required for the public demo.
+# Verified installed on CPython 3.13.5 / Windows 11 on 2026-12-02.
+# Requires-Python observed: shap >=3.12, lifelines >=3.11, xgboost >=3.10.
+Pillow==11.1.0
+scikit-learn==1.6.1
+joblib==1.4.2
+threadpoolctl==3.5.0
+xgboost==3.2.0
+lightgbm==4.6.0
+catboost==1.2.10
+lifelines==0.30.3
+shap==0.52.0

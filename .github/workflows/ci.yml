@@ -28,3 +28,15 @@ jobs:
             tests/test_ai_llm_runtime.py \
             tests/test_ai_engine.py \
             tests/test_ai_intent_phase15.py
+      - name: Run deterministic public regression tests
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m pytest -q \
+            tests/test_import_mysql_safety.py \
+            tests/test_phase16_database_permissions.py \
+            tests/test_phase16_4_5_integration.py \
+            tests/test_phase16_4_identifier_refusal.py \
+            tests/test_phase16_4_missing_assets.py \
+            tests/test_local_service_security.py \
+            tests/test_phase16_5_1_public_demo_paths.py

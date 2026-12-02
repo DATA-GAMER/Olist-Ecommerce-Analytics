@@ -1,47 +1,115 @@
 # GitHub 交付说明
 
-本项目准备为本地可运行、可复现的历史 `v1.0.0` 工程；当前发布候选为 `v1.0.1-rc1`（AI `s14_1.0.3`）。未经用户确认不会推送远程仓库或公开发布。
+当前发布候选为 `v1.0.1-rc1`（AI `s14_1.0.3`）；历史版本 `v1.0.0` 与 `s14_1.0.2` 仅作为历史记录保留。本文件说明公开仓库范围、公开演示与完整研究版边界、白名单暂存流程和 CI 范围。
 
-> 公开演示数据仅限 `artifacts/public_demo` 的合成 CSV。`reports/15_project_final_report.md` 是历史全研究版报告，包含真实 Olist 聚合指标，不属于公开演示数据；是否纳入公开仓库需按其研究数据边界单独确认。版本唯一来源：`config/phase16_4_version.json`。
+## 1. 公开仓库范围
 
-## 仓库范围
+公开仓库包含：
 
-纳入版本控制：
+- 源码：`src/`、`backend/`、`app/`、`scripts/`、`tests/`、`sql/`
+- 配置：`config/`、`.streamlit/config.toml`、`.github/workflows/ci.yml`
+- 文档：`README.md`、`docs/`（公开文档与 `docs/screenshots/public_demo/`）
+- 依赖：`requirements-*.txt`
+- 公开演示资产：`artifacts/public_demo/`（9 个合成 CSV + `manifest.json`）
+- 已审查的公开元数据：`artifacts/bi_platform/`、`artifacts/intelligent_analytics/`、`artifacts/business_strategy/`、`artifacts/customer_experience/run_manifest.json`、`artifacts/customer_repurchase_ml/release_manifest.json`，共 24 个文件
+- 公开验证回执：`reports/11_customer_repurchase_ml_database_verification.json`、`reports/12_business_strategy_database_verification.json`、`reports/12_business_strategy_release_report.md`
 
-- `src/`、`backend/`、`app/`、`scripts/`、`tests/`
-- `sql/`、`config/`、`docs/`
-- 经审查的 `artifacts/public_demo/` 与 `reports/15_project_final_report.md`
-- 依赖说明、CI、启动与验收脚本
+不包含（私有）：
 
-默认排除：
+- `data/raw/`、`data/output/` 及真实 Olist 研究数据
+- `reports/15_project_final_report.md` 及其他私有研究报告、历史 ZIP
+- `docs/portfolio.md`
+- 私有知识索引 `artifacts/intelligent_analytics/knowledge_index/`
+- 模型权重、缓存、日志、备份、数据库文件和数据库凭证
+- 未公开的研究与验收脚本
 
-- `data/raw/` 与 `data/output/`（约 389 MB）
-- `.bi_deps/`、`.bi_runtime/`、模型权重、缓存、环境变量文件
-- 其余本地研究工件、运行报告、历史备份和浏览器截图
-
-原始 Olist 数据从公开数据集下载，按 `docs/data_dictionary.md` 校验后放入 `data/raw/`。冻结演示需要 `data/output/`，可从各阶段研究报告与脚本复现，或从受控归档恢复。
-
-## 推荐提交步骤
-
-在 PowerShell 进入项目根目录。先核对候选文件及忽略规则，再由维护者决定是否创建本地提交。
-
-```powershell
-$projectRoot = (Get-Location).Path
-git -C $projectRoot status --short --untracked-files=all
-git -C $projectRoot check-ignore -v -- .env .streamlit/secrets.toml data/raw/ artifacts/final_release/ reports/backups/
-```
-
-如从无 Git 元数据的源码目录开始，维护者可在该目录执行 `git init`。审查通过后，在本地依次执行。
+**受控状态以 `git ls-files` 为准。** `reports/15_project_final_report.md` 不在版本控制中；请用以下命令核验（应无输出），不能依据本地文件是否存在判断：
 
 ```powershell
-Set-Location -LiteralPath $projectRoot
-git add .
-git status
-git commit -m "Olist analytics v1.0.1-rc1"
+git ls-files -- reports/15_project_final_report.md
 ```
 
-发布前逐个审查暂存文件和公开演示内容，确认其中没有密码、客户明细、模型权重或大体积数据。历史 v1.0.0 ZIP 含旧导入凭证，须限制访问并留作私有核验。历史打包脚本的归档范围独立于 Git 忽略规则，公开交付按本节审核候选文件。是否推送及仓库地址由用户确认。
+## 2. 公开演示与完整研究版
 
-## CI
+### 公开演示
 
-GitHub Actions 使用 `requirements-ci.txt`，运行不依赖本机 MySQL、模型权重和 `data/raw` 的确定性测试。完整 MySQL、模型与浏览器验收在本机按 README 与用户指南执行。
+- 数据来源：`artifacts/public_demo/data/raw/` 的 9 个合成 CSV，seed `20261130`。
+- 首次运行前，将合成 CSV 复制到 `data/raw/`：
+
+```powershell
+New-Item -ItemType Directory -Force data\raw | Out-Null
+Copy-Item artifacts\public_demo\data\raw\*.csv data\raw\ -Force
+```
+
+- 设置 `OLIST_PUBLIC_DEMO=1`、`OLIST_BI_DATA_SOURCE=FROZEN_DEMO`、`OLIST_AI_ENABLE_MODEL=0`、`OLIST_AI_SQL_MODE=DISABLED`。
+- `data/output/` 不是公开演示的必需目录；不支持的页面返回 `REQUIRED_ASSET_MISSING`。
+- 私有知识索引不是公开演示的必备资产；确定性工具问答可用，知识检索引用不可用。
+
+### 完整研究版
+
+- 使用 `data/output/` 等私有冻结研究资产、私有知识索引、模型权重和本地研究环境。
+- 依赖：`requirements-lock.txt` + `requirements-research.txt`；可选本地模型：`requirements-models.txt`。
+- 完整研究版不在公开仓库中分发。
+
+## 3. 白名单暂存流程
+
+**严禁使用 `git add` 后接整个目录或通配符。** 当前工作区可能有本地私有研究/验收文件；它们通过 `.git/info/exclude` 精确排除，不属于公开提交。
+
+提交前检查：
+
+```powershell
+git status --short --untracked-files=all
+git ls-files --others --exclude-standard
+git diff --name-only
+git ls-files -- reports/15_project_final_report.md
+```
+
+- `git ls-files --others --exclude-standard` 只应显示已审核的公开新文件（例如 `requirements-research.txt`、`requirements-models.txt`）。
+- `git diff --name-only` 显示本次修改的已跟踪公开文件。
+
+仅暂存明确审核的路径。本次整改的示例：
+
+```powershell
+git add -- README.md docs/github_delivery.md docs/intelligent_analytics_user_guide.md docs/bi_platform_user_guide.md .github/workflows/ci.yml requirements-research.txt requirements-models.txt
+```
+
+如只提交其中一部分，请按实际审核结果调整路径；不要使用目录通配符。
+
+暂存后核验：
+
+```powershell
+git diff --cached --name-only
+git diff --cached --check
+git status --short
+git fetch origin
+git status -sb
+git log -1 --oneline
+```
+
+- `git diff --cached --check` 必须无输出。
+- `git status -sb` 用于确认本地 `main` 与 `origin/main` 的关系。
+- 不得在未审核的情况下 commit 或 push；是否提交、推送和发布由维护者确认。
+
+## 4. CI
+
+GitHub Actions 使用 `requirements-ci.txt`，运行不依赖本机 MySQL、模型权重、浏览器或 `data/raw` 的确定性测试：
+
+- 5 个 AI 测试文件；
+- 7 个公开确定性回归测试文件；
+- 合计 12 个文件、140 个测试（本地 CI 等价运行验证）。
+
+未纳入公开 CI 的测试及原因：
+
+- `tests/test_bi_overview_ui.py`：需要 Streamlit UI。
+- `tests/test_bi_platform.py`：需要 BI app 与冻结资产。
+- `tests/test_business_strategy.py`：需要私有策略研究资产。
+- `tests/run_business_strategy_fixture.py`：需要隔离 MySQL。
+- `tests/test_bi_queries.py`、`tests/test_bi_decisions.py`：未跟踪私有研究测试，含真实研究指标。
+
+完整 MySQL、模型、浏览器和 Windows 启动脚本验收在本地按 README 与用户指南执行。
+
+## 5. 安全
+
+- 公开演示仅使用合成数据，不得表述为真实 Olist 研究结果。
+- 不提交密码、API Key、私钥、数据库文件、模型权重、私有知识索引或历史 ZIP。
+- 历史 v1.0.0 ZIP 含旧导入凭证，必须限制访问并留作私有核验。

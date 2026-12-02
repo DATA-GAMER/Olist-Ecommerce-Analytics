@@ -1,5 +1,13 @@
 # Phase 14 本地智能经营分析助手操作指南
 
+## 公开仓库与完整研究版的边界
+
+- 公开仓库不包含完整研究版的私有知识索引、模型权重、`data/output/` 冻结研究资产或私有报告。
+- 私有知识索引不是公开演示的必备资产。公开演示使用 `artifacts/public_demo` 的合成数据，确定性工具问答（指标查询、SQL 计划校验、证据台账）可在没有索引时继续使用。
+- 完整研究版的冻结演示需要私有数据、知识索引、模型权重及其环境前置条件；这些资产不在公开仓库中分发。
+- 索引缺失时的实际行为：`src.intelligent_analytics.knowledge.retrieve` 会抛出 `KnowledgeUnavailable`；AI API 的知识/混合检索返回 503 或“本地检索模式暂不可用”；确定性工具查询仍按 BI API 返回结果工作，不会伪造引用。
+- 公开演示不宣称已完成知识引用、模型推理或真实数据库查询。
+
 ## 启动冻结演示
 
 先在 PowerShell 7（`pwsh`）进入项目根目录，并初始化本指南各节共用的变量。脚本优先使用显式的 `-Python`，其次使用 `OLIST_PYTHON` 和 PATH 中的 `python.exe`。
@@ -11,7 +19,7 @@ $python = Resolve-ProjectPython
 .\scripts\start_ai_dashboard.ps1 -Python $python -DataSource FROZEN_DEMO -SqlMode DISABLED
 ```
 
-打开 `http://127.0.0.1:8514/ai`，API 文档位于 `http://127.0.0.1:8014/docs`。冻结演示使用已验证的 Phase 13 投影和 Phase 01–13 证据索引，页面会明确显示 `FROZEN_DEMO`。
+打开 `http://127.0.0.1:8514/ai`，API 文档位于 `http://127.0.0.1:8014/docs`。完整研究版的冻结演示使用已验证的 Phase 13 投影和 Phase 01–13 证据索引，页面会明确显示 `FROZEN_DEMO`。公开仓库不包含该私有知识索引；公开演示只保证确定性工具问答，知识检索引用不可用。
 
 默认模型为 `Qwen2.5-1.5B-Instruct`，本地权重目录默认为项目下的 `models/`。已有权重存放在项目外时，在启动前设置 `OLIST_AI_MODEL_ROOT` 为包含模型文件夹的目录。对外置 BGE-M3 权重，设置 `OLIST_AI_BGE_PATH` 为该模型目录。其他可选设置包括 `OLIST_AI_MODEL_NAME`、`OLIST_AI_DEVICE`、`OLIST_AI_CONTEXT_LENGTH` 和 `OLIST_AI_MAX_NEW_TOKENS`。模型可用时帮助安排指标顺序和选择已有证据。系统使用指标服务的实际数值和引用。需要只使用冻结指标、检索及工具时，加 `-ModelOff`。
 
@@ -91,7 +99,7 @@ try {
 ```powershell
 Set-Location -LiteralPath $projectRoot
 $env:PYTHONPATH = (Join-Path $projectRoot '.bi_deps') + [IO.Path]::PathSeparator + $projectRoot
-& $python -m pytest -q tests\test_ai_sql_security.py tests\test_ai_retrieval.py tests\test_ai_llm_runtime.py tests\test_ai_engine.py
+& $python -m pytest -q tests\test_ai_sql_security.py tests\test_ai_retrieval.py tests\test_ai_llm_runtime.py tests\test_ai_engine.py tests\test_ai_intent_phase15.py
 & $python -m scripts.evaluate_ai_deterministic
 & $python -m scripts.verify_ai_assets
 ```
