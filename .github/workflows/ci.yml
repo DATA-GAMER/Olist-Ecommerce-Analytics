@@ -39,4 +39,5 @@ jobs:
             tests/test_phase16_4_identifier_refusal.py \
             tests/test_phase16_4_missing_assets.py \
             tests/test_local_service_security.py \
-            tests/test_phase16_5_1_public_demo_paths.py
+            tests/test_phase16_5_1_public_demo_paths.py \
+            tests/test_public_demo_manifest_contract.py
